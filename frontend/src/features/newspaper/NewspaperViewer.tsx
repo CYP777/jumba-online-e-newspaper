@@ -171,7 +171,7 @@ export function NewspaperViewer({ edition }: { edition: EditionView }) {
                     onClick={() => goToPage(i)}
                     aria-current={i === pageIndex ? 'page' : undefined}
                     aria-label={`ไปหน้า ${p.pageNumber}`}
-                    className={`block w-16 overflow-hidden rounded border-2 bg-white ${i === pageIndex ? 'border-accent' : 'border-transparent opacity-70 hover:opacity-100'}`}
+                    className={`block w-16 overflow-hidden rounded border-2 bg-white ${i === pageIndex ? 'border-accent-line' : 'border-transparent opacity-70 hover:opacity-100'}`}
                   >
                     <img src={p.imageUrl} alt="" loading="lazy" className="block w-full" />
                   </button>

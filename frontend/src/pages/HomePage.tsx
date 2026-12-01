@@ -70,7 +70,7 @@ export function HomePage() {
 
         {more.length > 0 && (
           <section aria-labelledby="more-heading" className="mt-12">
-            <h2 id="more-heading" className="border-b-2 border-accent pb-2 font-display text-2xl font-bold">
+            <h2 id="more-heading" className="border-b-2 border-accent-line pb-2 font-display text-2xl font-bold">
               ข่าวล่าสุด
             </h2>
             <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

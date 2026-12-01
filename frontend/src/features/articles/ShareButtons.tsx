@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { CheckIcon, FacebookIcon, LineIcon, LinkIcon, ShareIcon, XLogoIcon } from '../../components/icons'
 
-const iconBtn = 'grid size-8 place-items-center rounded-full border border-rule bg-white text-ink-soft transition-colors hover:border-accent hover:text-accent'
+const iconBtn = 'grid size-8 place-items-center rounded-full border border-rule bg-white text-ink-soft transition-colors hover:border-accent-line hover:text-accent'
 
 export function ShareButtons({ title, path }: { title: string; path: string }) {
   const [copied, setCopied] = useState(false)

@@ -4,7 +4,7 @@ import { errorMessage } from '../services/api'
 export function LoadingState({ label = 'กำลังโหลด…' }: { label?: string }) {
   return (
     <div role="status" className="flex items-center justify-center gap-3 py-16 text-ink-soft">
-      <span className="size-5 animate-spin rounded-full border-2 border-rule border-t-accent" aria-hidden />
+      <span className="size-5 animate-spin rounded-full border-2 border-rule border-t-accent-line" aria-hidden />
       {label}
     </div>
   )

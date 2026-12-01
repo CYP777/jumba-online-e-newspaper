@@ -1,7 +1,7 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { BookmarkIcon, CloseIcon, MenuIcon, SearchIcon } from '../components/icons'
-import { Wordmark } from '../components/Wordmark'
+import { Logo } from '../components/Logo'
 import { useBookmarks } from '../features/bookmarks/bookmarks'
 import { getData } from '../services/api'
 import type { Category } from '../types'
@@ -56,7 +56,7 @@ export function PublicLayout() {
             </button>
           </div>
           <Link to="/" aria-label="Jumba Online หน้าแรก">
-            <Wordmark />
+            <Logo />
           </Link>
           <div className="flex items-center justify-end gap-1 sm:gap-2">
             <Link to="/bookmarks" aria-label={`ข่าวที่บันทึกไว้ ${bookmarkCount} รายการ`} className="relative flex p-1.5 text-accent">
@@ -119,7 +119,7 @@ export function PublicLayout() {
           <button type="button" className="absolute inset-0 bg-black/40" aria-label="ปิดเมนู" onClick={() => setOpen(null)} />
           <nav className="absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col bg-white shadow-xl">
             <div className="flex items-center justify-between border-b border-rule px-4 py-3">
-              <Wordmark />
+              <Logo />
               <button type="button" onClick={() => setOpen(null)} aria-label="ปิดเมนู" className="p-1 text-ink-soft">
                 <CloseIcon />
               </button>
@@ -149,7 +149,7 @@ export function PublicLayout() {
 
       <footer className="border-t border-rule bg-paper-dark">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-ink-soft">
-          <Wordmark />
+          <Logo />
           <span>© {new Date().getFullYear()} Jumba Online สงวนลิขสิทธิ์</span>
         </div>
       </footer>
