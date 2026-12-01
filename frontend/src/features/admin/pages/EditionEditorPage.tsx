@@ -3,13 +3,13 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { ErrorState, LoadingState } from '../../../components/states'
 import { useAsync } from '../../../hooks/useAsync'
 import { getData, request } from '../../../services/api'
-import { formatEditionDate } from '../../../services/format'
+import { formatDateTime, formatEditionDate, localNow, toLocalInput } from '../../../services/format'
 import type { Article, EditionView } from '../../../types'
 import { PUBLIC_SITE_URL } from '../constants'
 import { useFeedback } from '../components/feedback-context'
 import { HotspotEditor } from '../components/HotspotEditor'
 import { MediaPicker } from '../components/MediaLibrary'
-import { Card, Field, PageHeader, StatusBadge } from '../components/ui'
+import { Card, Field, Modal, PageHeader, StatusBadge } from '../components/ui'
 import { ArrowDown, ArrowLeft, ArrowUp, CloseIcon, ExternalLinkIcon } from '../../../components/icons'
 
 export function EditionEditorPage() {
@@ -27,6 +27,7 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
   const [extraArticles, setExtraArticles] = useState<Article[]>([])
   const [picker, setPicker] = useState<'page' | null>(null)
   const [busy, setBusy] = useState(false)
+  const [publishAt, setPublishAt] = useState<string | null>(null)
   const [details, setDetails] = useState({
     title: edition.title,
     editionDate: edition.editionDate.slice(0, 10),
@@ -75,12 +76,24 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
     if (ok) call(() => request(`/pages/${id}`, { method: 'DELETE' }), 'ลบหน้าแล้ว')
   }
 
-  const setStatus = async (action: 'publish' | 'archive') => {
-    if (action === 'archive') {
-      const ok = await feedback.confirm({ title: 'เก็บฉบับนี้เข้าคลัง?', message: 'ผู้อ่านจะไม่เห็นฉบับนี้อีก จนกว่าจะเผยแพร่ใหม่', confirmLabel: 'เก็บเข้าคลัง' })
-      if (!ok) return
-    }
-    call(() => request(`/editions/${edition.id}/${action}`, { method: 'POST' }), action === 'publish' ? 'เผยแพร่ฉบับแล้ว' : 'เก็บฉบับเข้าคลังแล้ว')
+  const archive = async () => {
+    const ok = await feedback.confirm({ title: 'เก็บฉบับนี้เข้าคลัง?', message: 'ผู้อ่านจะไม่เห็นฉบับนี้อีก จนกว่าจะเผยแพร่ใหม่', confirmLabel: 'เก็บเข้าคลัง' })
+    if (ok) call(() => request(`/editions/${edition.id}/archive`, { method: 'POST' }), 'เก็บฉบับเข้าคลังแล้ว')
+  }
+
+  /** Opens the publish dialog, defaulting to 21:00 on the edition date while that is still ahead. */
+  const openPublish = () => {
+    const evening = `${edition.editionDate.slice(0, 10)}T21:00`
+    setPublishAt(edition.scheduledAt ? toLocalInput(edition.scheduledAt) : evening > localNow() ? evening : '')
+  }
+
+  const publish = async () => {
+    const at = publishAt ? new Date(publishAt).toISOString() : undefined
+    const ok = await call(
+      () => request(`/editions/${edition.id}/publish`, { method: 'POST', body: at ? { publishAt: at } : {} }),
+      at ? `ตั้งเวลาเผยแพร่ ${formatDateTime(at)} แล้ว` : 'เผยแพร่ฉบับแล้ว',
+    )
+    if (ok) setPublishAt(null)
   }
 
   const remove = async () => {
@@ -113,13 +126,14 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
                 ดูบนเว็บ <ExternalLinkIcon />
               </a>
             )}
+            {edition.status === 'scheduled' && edition.scheduledAt && <span className="text-sm text-info">จะเผยแพร่ {formatDateTime(edition.scheduledAt)}</span>}
             {edition.status !== 'published' && (
-              <button type="button" className="btn-primary" disabled={busy} onClick={() => setStatus('publish')}>
-                เผยแพร่ฉบับ
+              <button type="button" className="btn-primary" disabled={busy} onClick={openPublish}>
+                {edition.status === 'scheduled' ? 'เปลี่ยนเวลาเผยแพร่' : 'เผยแพร่ฉบับ'}
               </button>
             )}
             {edition.status !== 'archived' && (
-              <button type="button" className="btn-secondary" disabled={busy} onClick={() => setStatus('archive')}>
+              <button type="button" className="btn-secondary" disabled={busy} onClick={archive}>
                 เก็บเข้าคลัง
               </button>
             )}
@@ -219,6 +233,22 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
         onClose={() => setPicker(null)}
         onSelect={(m) => call(() => request(`/editions/${edition.id}/pages`, { method: 'POST', body: { imageUrl: m.url } }), 'เพิ่มหน้าแล้ว')}
       />
+
+      <Modal open={publishAt !== null} onClose={() => setPublishAt(null)} title="เผยแพร่ฉบับ" size="sm">
+        <div className="space-y-4">
+          <Field label="เวลาเผยแพร่" htmlFor="edition-publish-at" hint="เว้นว่างเพื่อเผยแพร่ทันที (เวลาประเทศไทย)">
+            <input id="edition-publish-at" type="datetime-local" className="input" value={publishAt ?? ''} onChange={(e) => setPublishAt(e.target.value)} min={localNow()} />
+          </Field>
+          <div className="flex justify-end gap-2">
+            <button type="button" className="btn-secondary" onClick={() => setPublishAt(null)}>
+              ยกเลิก
+            </button>
+            <button type="button" className="btn-primary" disabled={busy} onClick={publish}>
+              {publishAt ? 'ตั้งเวลาเผยแพร่' : 'เผยแพร่ทันที'}
+            </button>
+          </div>
+        </div>
+      </Modal>
     </>
   )
 }

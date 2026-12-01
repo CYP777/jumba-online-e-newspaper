@@ -3,7 +3,7 @@ import { Link, useBlocker, useNavigate, useParams } from 'react-router'
 import { ErrorState, LoadingState } from '../../../components/states'
 import { useAsync } from '../../../hooks/useAsync'
 import { ApiError, getData, request } from '../../../services/api'
-import { formatDateTime } from '../../../services/format'
+import { formatDateTime, localNow } from '../../../services/format'
 import type { Article, Category } from '../../../types'
 import { ArticleReader } from '../../articles/ArticleReader'
 import { EDITORIAL_ROLES, hasRole, useAuth } from '../../auth/auth-context'
@@ -26,9 +26,6 @@ const toForm = (a: Article): Form => ({
   featuredImage: a.featuredImage,
   categoryId: a.categoryId?.id ?? '',
 })
-
-/** Current local time as a datetime-local value. */
-const localNow = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
 
 type Action = 'submit' | 'approve' | 'reject' | 'publish' | 'unpublish' | 'archive'
 

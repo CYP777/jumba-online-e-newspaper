@@ -12,6 +12,7 @@ export const ARTICLE_STATUS_LABEL: Record<ArticleStatus, string> = {
 }
 export const EDITION_STATUS_LABEL: Record<EditionStatus, string> = {
   draft: 'ฉบับร่าง',
+  scheduled: 'ตั้งเวลา',
   published: 'เผยแพร่แล้ว',
   archived: 'เก็บเข้าคลัง',
 }

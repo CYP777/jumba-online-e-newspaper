@@ -7,19 +7,13 @@ import type { Role } from "../common/roles";
 import { paginate } from "../common/validation";
 import { Hotspot } from "../hotspots/hotspot.model";
 import { NewspaperPage } from "../newspaper-pages/page.model";
-import { canManageEditions, loadEditableEdition, loadVisibleEdition } from "./edition.access";
+import { canManageEditions, loadEditableEdition, loadVisibleEdition, todayEditionDate } from "./edition.access";
 import { Edition, type EditionDoc } from "./edition.model";
-import type { createEditionSchema, listEditionsQuery, updateEditionSchema } from "./edition.schemas";
+import type { createEditionSchema, listEditionsQuery, publishEditionSchema, updateEditionSchema } from "./edition.schemas";
 
 type Actor = { id: string; role: Role } | undefined;
 
 const ARTICLE_CARD_FIELDS = "title slug subtitle summary featuredImage categoryId status publishedAt";
-
-/** Today's calendar date in Thailand, as midnight UTC (the edition date convention). */
-export const todayEditionDate = (now = new Date()) => {
-  const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(now);
-  return new Date(`${ymd}T00:00:00.000Z`);
-};
 
 const minDate = (a: Date | undefined, b: Date) => (a && a < b ? a : b);
 
@@ -149,18 +143,35 @@ export const deleteEdition = async (actor: Actor, id: string) => {
   return edition;
 };
 
-export const setEditionStatus = async (actor: Actor, id: string, action: "publish" | "archive") => {
+const SCHEDULE_THRESHOLD_MS = 30_000;
+
+/** Publish now, or schedule when publishAt is in the future (the worker publishes it then). */
+export const setEditionStatus = async (
+  actor: Actor,
+  id: string,
+  action: "publish" | "archive",
+  body: z.infer<typeof publishEditionSchema> = {},
+) => {
   const edition = await loadEditableEdition(actor, id);
   if (action === "publish") {
     if (edition.status === "published") throw conflict("Edition is already published");
     if (!(await NewspaperPage.exists({ editionId: edition._id }))) {
       throw badRequest("Add at least one newspaper page before publishing");
     }
-    edition.status = "published";
-    edition.publishedAt = new Date();
+    const now = new Date();
+    const publishAt = body.publishAt ?? now;
+    if (publishAt.getTime() - now.getTime() > SCHEDULE_THRESHOLD_MS) {
+      edition.status = "scheduled";
+      edition.scheduledAt = publishAt;
+    } else {
+      edition.status = "published";
+      edition.publishedAt = now;
+      edition.scheduledAt = undefined;
+    }
   } else {
     if (edition.status === "archived") throw conflict("Edition is already archived");
     edition.status = "archived";
+    edition.scheduledAt = undefined;
   }
   await edition.save();
   return edition;
