@@ -179,7 +179,7 @@ export function HotspotEditor({
     <div className="grid gap-4 xl:grid-cols-[1fr_18rem]">
       <div>
         <div className="mb-2 flex flex-wrap items-center gap-2">
-          <div role="group" aria-label="โหมด" className="flex rounded-lg bg-white p-0.5 ring-1 ring-rule">
+          <div role="group" aria-label="โหมด" className="flex rounded-lg bg-panel p-0.5 ring-1 ring-rule">
             <button type="button" aria-pressed={!preview} onClick={() => setPreview(false)} className={`rounded-md px-3 py-1 text-sm ${!preview ? 'bg-ink text-white' : ''}`}>
               แก้ไขจุดข่าว
             </button>
@@ -187,7 +187,7 @@ export function HotspotEditor({
               ดูตัวอย่าง
             </button>
           </div>
-          <span className="text-xs text-ink-soft">{preview ? 'ทดลองคลิกจุดข่าวเหมือนผู้อ่าน' : 'ลากบนภาพเพื่อสร้างกรอบ · ลากกรอบเพื่อย้าย · ลากมุมเพื่อย่อขยาย'}</span>
+          <span className="text-[13px] text-ink-soft">{preview ? 'ทดลองคลิกจุดข่าวเหมือนผู้อ่าน' : 'ลากบนภาพเพื่อสร้างกรอบ · ลากกรอบเพื่อย้าย · ลากมุมเพื่อย่อขยาย'}</span>
           <button type="button" className="btn-primary ml-auto" disabled={!dirty || busy} onClick={save}>
             {busy ? 'กำลังบันทึก…' : dirty ? 'บันทึกจุดข่าว' : 'บันทึกแล้ว'}
           </button>
@@ -209,7 +209,7 @@ export function HotspotEditor({
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
-            className="relative mx-auto max-w-3xl cursor-crosshair touch-none bg-white shadow select-none"
+            className="relative mx-auto max-w-3xl cursor-crosshair touch-none bg-panel shadow select-none"
             style={{ aspectRatio: ratio }}
           >
             <img src={page.imageUrl} alt="" draggable={false} className="pointer-events-none block h-full w-full" />
@@ -220,17 +220,17 @@ export function HotspotEditor({
                 <div
                   key={b.key}
                   onPointerDown={(e) => onBoxDown(e, b)}
-                  className={`absolute cursor-move border-2 ${active ? 'border-accent bg-accent/20' : b.articleId ? 'border-blue-600 bg-blue-600/10' : 'border-red-600 bg-red-600/15'}`}
+                  className={`absolute cursor-move border-2 ${active ? 'border-accent-line bg-accent/20' : b.articleId ? 'border-info bg-info/10' : 'border-danger bg-danger/15'}`}
                   style={{ left: `${b.x}%`, top: `${b.y}%`, width: `${b.width}%`, height: `${b.height}%` }}
                   title={article?.title ?? 'ยังไม่ได้ผูกบทความ'}
                 >
-                  <span className={`absolute top-0 left-0 px-1 text-[11px] font-bold text-white ${active ? 'bg-accent' : b.articleId ? 'bg-blue-600' : 'bg-red-600'}`}>{i + 1}</span>
+                  <span className={`absolute top-0 left-0 px-1 text-[11px] font-bold text-white ${active ? 'bg-accent' : b.articleId ? 'bg-info' : 'bg-danger'}`}>{i + 1}</span>
                   {active &&
                     (['nw', 'ne', 'sw', 'se'] as const).map((c) => (
                       <span
                         key={c}
                         onPointerDown={(e) => onBoxDown(e, b, c)}
-                        className={`absolute size-3 border-2 border-accent bg-white ${c.includes('n') ? '-top-1.5' : '-bottom-1.5'} ${c.includes('w') ? '-left-1.5' : '-right-1.5'} ${c === 'nw' || c === 'se' ? 'cursor-nwse-resize' : 'cursor-nesw-resize'}`}
+                        className={`absolute size-3 border-2 border-accent-line bg-panel ${c.includes('n') ? '-top-1.5' : '-bottom-1.5'} ${c.includes('w') ? '-left-1.5' : '-right-1.5'} ${c === 'nw' || c === 'se' ? 'cursor-nwse-resize' : 'cursor-nesw-resize'}`}
                       />
                     ))}
                 </div>
@@ -241,7 +241,7 @@ export function HotspotEditor({
       </div>
 
       <div className="space-y-3">
-        <h3 className="font-display font-semibold">จุดข่าวในหน้านี้ ({boxes.length})</h3>
+        <h3 className="font-semibold">จุดข่าวในหน้านี้ ({boxes.length})</h3>
         <ol className="space-y-1">
           {boxes.map((b, i) => (
             <li key={b.key}>
@@ -252,18 +252,18 @@ export function HotspotEditor({
                   setPreview(false)
                   canvasRef.current?.focus()
                 }}
-                className={`flex w-full gap-2 rounded-md px-2 py-1.5 text-left text-sm ${b.key === selected ? 'bg-accent/10' : 'hover:bg-white'}`}
+                className={`flex w-full gap-2 rounded-md px-2 py-1.5 text-left text-sm ${b.key === selected ? 'bg-accent/10' : 'hover:bg-paper'}`}
               >
                 <span className="font-bold tabular-nums">{i + 1}.</span>
-                <span className={`line-clamp-2 ${b.articleId ? '' : 'text-red-700'}`}>{articles.get(b.articleId)?.title ?? 'ยังไม่ได้ผูกบทความ'}</span>
+                <span className={`line-clamp-2 ${b.articleId ? '' : 'text-danger'}`}>{articles.get(b.articleId)?.title ?? 'ยังไม่ได้ผูกบทความ'}</span>
               </button>
             </li>
           ))}
         </ol>
 
         {current && !preview && (
-          <div className="space-y-3 rounded-xl border border-rule bg-white p-4">
-            <p className="font-display font-semibold">จุดข่าวที่ {boxes.indexOf(current) + 1}</p>
+          <div className="space-y-3 rounded-xl border border-rule bg-panel p-4">
+            <p className="font-semibold">จุดข่าวที่ {boxes.indexOf(current) + 1}</p>
             <div>
               <span className="label">บทความ</span>
               {current.articleId && articles.get(current.articleId) ? (
@@ -272,7 +272,7 @@ export function HotspotEditor({
                   <StatusBadge status={articles.get(current.articleId)!.status} />
                 </div>
               ) : (
-                <p className="mb-2 text-sm text-red-700">ต้องผูกบทความก่อนบันทึก</p>
+                <p className="mb-2 text-sm text-danger">ต้องผูกบทความก่อนบันทึก</p>
               )}
               <button type="button" className="btn-secondary w-full" onClick={() => setPicking(true)}>
                 {current.articleId ? 'เปลี่ยนบทความ' : 'เลือกบทความ'}
@@ -286,7 +286,7 @@ export function HotspotEditor({
             </div>
             <div className="grid grid-cols-2 gap-2">
               {(['x', 'y', 'width', 'height'] as const).map((k) => (
-                <label key={k} className="text-xs text-ink-soft">
+                <label key={k} className="text-[13px] text-ink-soft">
                   {{ x: 'X (%)', y: 'Y (%)', width: 'กว้าง (%)', height: 'สูง (%)' }[k]}
                   <input
                     type="number"
@@ -305,7 +305,7 @@ export function HotspotEditor({
                 </label>
               ))}
             </div>
-            <button type="button" className="w-full text-sm text-red-700 hover:underline" onClick={() => remove(current.key)}>
+            <button type="button" className="w-full text-sm text-danger hover:underline" onClick={() => remove(current.key)}>
               ลบจุดข่าวนี้
             </button>
           </div>

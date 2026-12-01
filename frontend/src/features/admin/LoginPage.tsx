@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
-import { Wordmark } from '../../components/Wordmark'
+import { Logo } from '../../components/Logo'
 import { errorMessage } from '../../services/api'
 import { useAuth } from '../auth/auth-context'
 
@@ -35,11 +35,11 @@ export function LoginPage() {
     setForm((f) => ({ ...f, [key]: e.target.value }))
 
   return (
-    <div className="flex min-h-dvh items-center justify-center px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-paper px-4 py-12">
       <div className="w-full max-w-sm">
-        <Wordmark />
-        <h1 className="mt-6 font-serif text-3xl font-bold">เข้าสู่ระบบกองบรรณาธิการ</h1>
-        <p className="mt-1 text-ink-soft">สำหรับผู้เขียนและบรรณาธิการเท่านั้น</p>
+        <Logo className="h-10 justify-center items-center" />
+        <h1 className="pt-4 font-serif text-[1.75rem] leading-tight font-bold">เข้าสู่ระบบกองบรรณาธิการ</h1>
+        <p className="mt-2 text-ink-soft">สำหรับผู้เขียนและบรรณาธิการเท่านั้น</p>
         <form onSubmit={onSubmit} className="mt-8 space-y-4" noValidate>
           <div>
             <label htmlFor="email" className="label">
@@ -62,7 +62,7 @@ export function LoginPage() {
             />
           </div>
           {error && (
-            <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-800">
+            <p role="alert" className="border-l-[3px] border-danger bg-danger-soft px-3 py-2 text-sm text-danger">
               {error}
             </p>
           )}
@@ -70,7 +70,7 @@ export function LoginPage() {
             {busy ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ'}
           </button>
         </form>
-        <p className="mt-6 text-center text-sm text-ink-soft">ไม่มีบัญชี? ติดต่อผู้ดูแลระบบเพื่อขอสิทธิ์</p>
+        <p className="mt-8 border-t border-rule pt-4 text-sm text-ink-soft">ไม่มีบัญชี? ติดต่อผู้ดูแลระบบเพื่อขอสิทธิ์</p>
       </div>
     </div>
   )

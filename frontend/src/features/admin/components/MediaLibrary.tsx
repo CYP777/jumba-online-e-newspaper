@@ -63,13 +63,13 @@ export function MediaLibrary({ onSelect }: { onSelect?: (media: Media) => void }
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-6 text-center ${dragging ? 'border-accent bg-accent/5' : 'border-rule bg-white'}`}
+        className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-6 text-center ${dragging ? 'border-accent-line bg-accent/5' : 'border-rule bg-panel'}`}
       >
         <p className="text-sm text-ink-soft">ลากไฟล์มาวางที่นี่ หรือ</p>
         <button type="button" className="btn-primary" onClick={() => inputRef.current?.click()} disabled={uploading > 0}>
           {uploading > 0 ? `กำลังอัปโหลด ${uploading} ไฟล์…` : 'เลือกรูปภาพ'}
         </button>
-        <p className="text-xs text-ink-soft">JPEG, PNG, WebP, GIF ไม่เกิน 10 MB</p>
+        <p className="text-[13px] text-ink-soft">JPEG, PNG, WebP, GIF ไม่เกิน 10 MB</p>
         <input
           ref={inputRef}
           type="file"
@@ -112,10 +112,10 @@ export function MediaLibrary({ onSelect }: { onSelect?: (media: Media) => void }
                 <button
                   type="button"
                   onClick={() => (onSelect ? onSelect(m) : setSelected(m))}
-                  className="group block w-full overflow-hidden rounded-lg border border-rule bg-white text-left hover:border-accent focus-visible:border-accent"
+                  className="group block w-full overflow-hidden rounded-lg border border-rule bg-panel text-left hover:border-accent-line focus-visible:border-accent-line"
                 >
                   <img src={m.url} alt={m.alt} loading="lazy" className="aspect-square w-full bg-paper-dark object-cover" />
-                  <span className="block truncate px-2 py-1.5 text-xs text-ink-soft">{m.originalName}</span>
+                  <span className="block truncate px-2 py-1.5 text-[13px] text-ink-soft">{m.originalName}</span>
                 </button>
               </li>
             ))}
@@ -192,7 +192,7 @@ function MediaDetails({ media, onClose, onChanged }: { media: Media | null; onCl
             </dd>
             <dt className="text-ink-soft">URL</dt>
             <dd className="break-all">
-              <code className="text-xs">{media.url}</code>
+              <code className="text-[13px]">{media.url}</code>
             </dd>
           </dl>
           <div>
@@ -202,14 +202,14 @@ function MediaDetails({ media, onClose, onChanged }: { media: Media | null; onCl
             <input id="media-alt" className="input" maxLength={300} value={alt} onChange={(e) => setAlt(e.target.value)} />
           </div>
           {usage && (
-            <div role="alert" className="rounded-md bg-amber-50 p-3 text-amber-900">
+            <div role="alert" className="rounded-md bg-warn-soft p-3 text-warn">
               <p className="font-semibold">ไฟล์นี้ถูกใช้งานอยู่</p>
               <ul className="mt-1 list-disc pl-5">
                 {usage.articles.map((a) => (
                   <li key={a.id}>บทความ: {a.title}</li>
                 ))}
                 {usage.pages.map((p) => (
-                  <li key={`${p.editionId}-${p.pageNumber}`}>หน้า {p.pageNumber} ของฉบับหนังสือพิมพ์</li>
+                  <li key={`${p.editionId}-${p.pageNumber}`}>หน้า {p.pageNumber} ของสรุปข่าวประจำวัน</li>
                 ))}
               </ul>
             </div>

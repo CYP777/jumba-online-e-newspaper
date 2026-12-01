@@ -48,31 +48,31 @@ export function CategoriesPage() {
 
   return (
     <>
-      <PageHeader title="หมวดหมู่" description="หมวดที่ปิดใช้งานจะไม่แสดงในเมนูหน้าเว็บ" actions={<button type="button" className="btn-primary" onClick={() => open('new')}>+ เพิ่มหมวดหมู่</button>} />
+      <PageHeader title="หมวดหมู่" description="หมวดที่ปิดใช้งานจะไม่แสดงในเมนูหน้าเว็บ" actions={<button type="button" className="btn-primary" onClick={() => open('new')}>เพิ่มหมวดหมู่</button>} />
       {loading && !data && <LoadingState />}
       {error !== undefined && <ErrorState error={error} onRetry={reload} />}
       {data && (
-        <div className="overflow-x-auto rounded-xl border border-rule bg-white">
-          <table className="w-full min-w-[560px] text-sm">
-            <thead className="border-b border-rule bg-paper-dark/60 text-left text-xs text-ink-soft">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-140 text-[15px] [&_td:first-child]:pl-0 [&_td:last-child]:pr-0 [&_th:first-child]:pl-0 [&_th:last-child]:pr-0">
+            <thead className="border-y border-rule-strong text-left text-[13px] whitespace-nowrap text-ink-soft">
               <tr>
-                <th className="px-4 py-2.5">ลำดับ</th>
-                <th className="px-4 py-2.5">ชื่อ</th>
-                <th className="px-4 py-2.5">Slug</th>
-                <th className="px-4 py-2.5">สถานะ</th>
-                <th className="px-4 py-2.5" />
+                <th className="px-3 py-2 font-medium">ลำดับ</th>
+                <th className="px-3 py-2 font-medium">ชื่อ</th>
+                <th className="px-3 py-2 font-medium">Slug</th>
+                <th className="px-3 py-2 font-medium">สถานะ</th>
+                <th className="px-3 py-2 font-medium" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-rule">
+            <tbody className="divide-y divide-rule border-b border-rule">
               {data.map((c) => (
                 <tr key={c.id}>
-                  <td className="px-4 py-2.5 tabular-nums">{c.order}</td>
-                  <td className="px-4 py-2.5 font-medium">{c.name}</td>
-                  <td className="px-4 py-2.5 font-mono text-xs text-ink-soft">{c.slug}</td>
-                  <td className="px-4 py-2.5">{c.isActive ? <span className="text-green-700">ใช้งาน</span> : <span className="text-ink-soft">ปิดใช้งาน</span>}</td>
-                  <td className="px-4 py-2.5 text-right whitespace-nowrap">
+                  <td className="px-3 py-3 tabular-nums">{c.order}</td>
+                  <td className="px-3 py-3 font-medium">{c.name}</td>
+                  <td className="px-3 py-3 font-mono text-[13px] text-ink-soft">/{c.slug}</td>
+                  <td className="px-3 py-3">{c.isActive ? <span className="text-accent-dark">ใช้งาน</span> : <span className="text-ink-soft">ปิดใช้งาน</span>}</td>
+                  <td className="px-3 py-3 text-right whitespace-nowrap">
                     <button type="button" className="btn-ghost py-1" onClick={() => open(c)}>แก้ไข</button>
-                    <button type="button" className="btn-ghost py-1 text-red-700" onClick={() => remove(c)}>ลบ</button>
+                    <button type="button" className="btn-ghost py-1 text-danger" onClick={() => remove(c)}>ลบ</button>
                   </td>
                 </tr>
               ))}

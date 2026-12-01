@@ -198,22 +198,22 @@ function Editor({ article, categories, onReload }: { article: Article | null; ca
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-5">
           {!canEdit && article && (
-            <p role="status" className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <p role="status" className="rounded-lg bg-warn-soft px-4 py-3 text-sm text-warn">
               {status === 'archived'
                 ? 'บทความนี้อยู่ในคลัง แก้ไขไม่ได้ (บรรณาธิการสามารถเผยแพร่อีกครั้งได้)'
                 : 'บทความนี้อยู่ระหว่างการตรวจหรือเผยแพร่แล้ว ผู้เขียนจะแก้ไขได้เมื่อถูกส่งกลับเป็นฉบับร่าง'}
             </p>
           )}
           {article?.reviewNote && status === 'draft' && (
-            <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
+            <div role="alert" className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger-dark">
               <p className="font-semibold">บรรณาธิการส่งกลับให้แก้ไข</p>
               <p className="mt-1 whitespace-pre-line">{article.reviewNote}</p>
             </div>
           )}
           <fieldset disabled={!canEdit} className="space-y-5">
             <Field label="หัวข้อข่าว *" htmlFor="title">
-              <input id="title" className="input font-display text-xl" required maxLength={250} value={form.title} onChange={(e) => set('title', e.target.value)} aria-invalid={!!errors.title} />
-              {errors.title && <p className="mt-1 text-xs text-red-700">{errors.title}</p>}
+              <input id="title" className="input font-serif text-xl font-bold" required maxLength={250} value={form.title} onChange={(e) => set('title', e.target.value)} aria-invalid={!!errors.title} />
+              {errors.title && <p className="mt-1 text-[13px] text-danger">{errors.title}</p>}
             </Field>
             <Field label="หัวข้อรอง" htmlFor="subtitle">
               <input id="subtitle" className="input" maxLength={300} value={form.subtitle} onChange={(e) => set('subtitle', e.target.value)} />
@@ -228,7 +228,7 @@ function Editor({ article, categories, onReload }: { article: Article | null; ca
               {canEdit ? (
                 <RichTextEditor value={form.content} onChange={(html) => set('content', html)} labelledBy="content-label" />
               ) : (
-                <div className="prose-news rounded-lg border border-rule bg-white px-5 py-4" dangerouslySetInnerHTML={{ __html: form.content }} />
+                <div className="prose-news rounded-lg border border-rule bg-panel px-5 py-4" dangerouslySetInnerHTML={{ __html: form.content }} />
               )}
             </div>
           </fieldset>
@@ -240,7 +240,7 @@ function Editor({ article, categories, onReload }: { article: Article | null; ca
               <span className="text-sm text-ink-soft">สถานะ</span>
               <StatusBadge status={status} />
             </div>
-            {article?.status === 'scheduled' && article.scheduledAt && <p className="mt-2 text-sm text-blue-800">จะเผยแพร่ {formatDateTime(article.scheduledAt)}</p>}
+            {article?.status === 'scheduled' && article.scheduledAt && <p className="mt-2 text-sm text-info">จะเผยแพร่ {formatDateTime(article.scheduledAt)}</p>}
             {article?.publishedAt && article.status === 'published' && (
               <p className="mt-2 text-sm text-ink-soft">
                 เผยแพร่ {formatDateTime(article.publishedAt)} ·{' '}
@@ -290,7 +290,7 @@ function Editor({ article, categories, onReload }: { article: Article | null; ca
             <fieldset disabled={!canEdit} className="space-y-4">
               <Field label="หมวดหมู่ *" htmlFor="category">
                 <select id="category" className="input" required value={form.categoryId} onChange={(e) => set('categoryId', e.target.value)}>
-                  <option value="">— เลือกหมวดหมู่ —</option>
+                  <option value="">เลือกหมวดหมู่</option>
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name}
@@ -301,13 +301,13 @@ function Editor({ article, categories, onReload }: { article: Article | null; ca
               </Field>
               <Field label="Slug (URL)" htmlFor="slug" hint="เว้นว่างเพื่อสร้างจากหัวข้ออัตโนมัติ">
                 <input id="slug" className="input font-mono text-sm" value={form.slug} onChange={(e) => set('slug', e.target.value)} aria-invalid={!!errors.slug} />
-                {errors.slug && <p className="mt-1 text-xs text-red-700">{errors.slug}</p>}
+                {errors.slug && <p className="mt-1 text-[13px] text-danger">{errors.slug}</p>}
               </Field>
               <div>
                 <span className="label">ภาพประกอบหลัก</span>
                 {form.featuredImage ? (
                   <div className="space-y-2">
-                    <img src={form.featuredImage} alt="" className="aspect-[3/2] w-full rounded-md object-cover" />
+                    <img src={form.featuredImage} alt="" className="aspect-3/2 w-full rounded-md object-cover" />
                     <div className="flex gap-2">
                       <button type="button" className="btn-secondary flex-1" onClick={() => setPicker(true)}>
                         เปลี่ยนรูป
@@ -327,7 +327,7 @@ function Editor({ article, categories, onReload }: { article: Article | null; ca
           </Card>
 
           {article && (editorial || (owner && status === 'draft')) && (
-            <button type="button" className="w-full text-sm text-red-700 hover:underline" onClick={onDelete}>
+            <button type="button" className="w-full text-sm text-danger hover:underline" onClick={onDelete}>
               ลบบทความ
             </button>
           )}

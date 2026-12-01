@@ -4,24 +4,24 @@ import { ARTICLE_STATUS_LABEL, EDITION_STATUS_LABEL } from '../constants'
 import { CloseIcon } from '../../../components/icons'
 
 const STATUS_STYLE: Record<string, string> = {
-  draft: 'bg-gray-100 text-gray-700',
-  pending: 'bg-amber-100 text-amber-800',
-  published: 'bg-green-100 text-green-800',
-  scheduled: 'bg-blue-100 text-blue-800',
-  archived: 'bg-stone-200 text-stone-600',
+  draft: 'bg-muted-soft text-ink-soft',
+  pending: 'bg-warn-soft text-warn',
+  published: 'bg-accent-soft text-accent-dark',
+  scheduled: 'bg-info-soft text-info',
+  archived: 'bg-muted-soft text-ink-soft line-through decoration-ink-soft/40',
 }
 
 export function StatusBadge({ status, kind = 'article' }: { status: string; kind?: 'article' | 'edition' }) {
   const label = kind === 'article' ? ARTICLE_STATUS_LABEL[status as ArticleStatus] : EDITION_STATUS_LABEL[status as EditionStatus]
-  return <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${STATUS_STYLE[status] ?? ''}`}>{label ?? status}</span>
+  return <span className={`inline-flex rounded-sm px-1.5 py-px text-[13px] font-medium whitespace-nowrap ${STATUS_STYLE[status] ?? ''}`}>{label ?? status}</span>
 }
 
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 className="font-display text-2xl font-semibold">{title}</h1>
-        {description && <p className="mt-0.5 text-sm text-ink-soft">{description}</p>}
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-rule pb-4">
+      <div className="min-w-0">
+        <h1 className="font-serif text-[1.75rem] leading-tight font-bold">{title}</h1>
+        {description && <p className="mt-1 text-[15px] text-ink-soft">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -29,7 +29,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-xl border border-rule bg-white p-5 ${className}`}>{children}</div>
+  return <section className={`rounded-lg border border-rule bg-panel p-5 ${className}`}>{children}</section>
 }
 
 /** Accessible modal built on the native <dialog> (focus trapping, Esc to close). */
@@ -60,12 +60,12 @@ export function Modal({
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label={title}
-      className={`m-auto w-[calc(100%-2rem)] ${width} rounded-xl p-0 shadow-2xl backdrop:bg-black/50`}
+      className={`m-auto w-[calc(100%-2rem)] ${width} rounded-2xl border border-rule bg-panel p-0 text-ink shadow-pop backdrop:bg-scrim`}
     >
       {open && (
         <div className="flex max-h-[85dvh] flex-col">
           <div className="flex items-center justify-between border-b border-rule px-5 py-3">
-            <h2 className="font-display text-lg font-semibold">{title}</h2>
+            <h2 className="font-serif text-lg font-bold">{title}</h2>
             <button type="button" onClick={onClose} className="btn-ghost px-2 py-1" aria-label="ปิด">
               <CloseIcon className="size-5" />
             </button>
@@ -84,7 +84,7 @@ export function Field({ label, htmlFor, hint, children }: { label: string; htmlF
         {label}
       </label>
       {children}
-      {hint && <p className="mt-1 text-xs text-ink-soft">{hint}</p>}
+      {hint && <p className="mt-1 text-[13px] text-ink-soft">{hint}</p>}
     </div>
   )
 }

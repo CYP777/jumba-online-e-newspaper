@@ -29,27 +29,27 @@ export function AuditLogPage() {
       {loading && !data && <LoadingState />}
       {error !== undefined && <ErrorState error={error} onRetry={reload} />}
       {data && (
-        <div className="overflow-x-auto rounded-xl border border-rule bg-white">
-          <table className="w-full min-w-[760px] text-sm">
-            <thead className="border-b border-rule bg-paper-dark/60 text-left text-xs text-ink-soft">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[760px] text-[15px] [&_td:first-child]:pl-0 [&_td:last-child]:pr-0 [&_th:first-child]:pl-0 [&_th:last-child]:pr-0">
+            <thead className="border-y border-rule-strong text-left text-[13px] whitespace-nowrap text-ink-soft">
               <tr>
-                <th className="px-4 py-2.5">เวลา</th>
-                <th className="px-4 py-2.5">ผู้ใช้</th>
-                <th className="px-4 py-2.5">การกระทำ</th>
-                <th className="px-4 py-2.5">รายละเอียด</th>
-                <th className="px-4 py-2.5">IP</th>
+                <th className="px-3 py-2 font-medium">เวลา</th>
+                <th className="px-3 py-2 font-medium">ผู้ใช้</th>
+                <th className="px-3 py-2 font-medium">การกระทำ</th>
+                <th className="px-3 py-2 font-medium">รายละเอียด</th>
+                <th className="px-3 py-2 font-medium">IP</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-rule">
+            <tbody className="divide-y divide-rule border-b border-rule">
               {data.data.map((l) => (
                 <tr key={l.id} className="align-top">
-                  <td className="px-4 py-2 whitespace-nowrap text-ink-soft">{formatDateTime(l.createdAt)}</td>
-                  <td className="px-4 py-2">{l.actorId?.name ?? '—'}</td>
-                  <td className="px-4 py-2 font-mono text-xs">{l.action}</td>
-                  <td className="max-w-md px-4 py-2">
-                    <code className="line-clamp-2 text-xs break-all text-ink-soft">{l.meta ? JSON.stringify(l.meta) : l.resourceId}</code>
+                  <td className="px-3 py-3 whitespace-nowrap text-ink-soft">{formatDateTime(l.createdAt)}</td>
+                  <td className="px-3 py-3">{l.actorId?.name ?? '—'}</td>
+                  <td className="px-3 py-3 font-mono text-[13px]">{l.action}</td>
+                  <td className="max-w-md px-3 py-3">
+                    <code className="line-clamp-2 text-[13px] break-all text-ink-soft">{l.meta ? JSON.stringify(l.meta) : l.resourceId}</code>
                   </td>
-                  <td className="px-4 py-2 font-mono text-xs text-ink-soft">{l.ip}</td>
+                  <td className="px-3 py-3 font-mono text-[13px] text-ink-soft">{l.ip}</td>
                 </tr>
               ))}
             </tbody>

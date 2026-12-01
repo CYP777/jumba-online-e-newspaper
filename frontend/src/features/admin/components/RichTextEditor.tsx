@@ -72,7 +72,7 @@ export function RichTextEditor({ value, onChange, labelledBy }: { value: string;
   }
 
   return (
-    <div className="rounded-lg border border-rule bg-white focus-within:border-accent">
+    <div className="rounded-lg border border-rule bg-panel focus-within:border-accent-line">
       <div role="toolbar" aria-label="จัดรูปแบบข้อความ" className="sticky top-16 z-10 flex flex-wrap gap-0.5 rounded-t-lg border-b border-rule bg-paper-dark/90 p-1.5 backdrop-blur">
         <Tool label="หัวข้อใหญ่" active={state.h2} onClick={() => chain().toggleHeading({ level: 2 }).run()}>H2</Tool>
         <Tool label="หัวข้อรอง" active={state.h3} onClick={() => chain().toggleHeading({ level: 3 }).run()}>H3</Tool>
@@ -128,7 +128,7 @@ function Tool({ label, active, onClick, children }: { label: string; active?: bo
       aria-pressed={active}
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
-      className={`inline-flex items-center gap-1 rounded px-2 py-1 text-sm ${active ? 'bg-ink text-white' : 'text-ink hover:bg-white'}`}
+      className={`inline-flex items-center gap-1 rounded px-2 py-1 text-sm ${active ? 'bg-ink text-white' : 'text-ink hover:bg-paper'}`}
     >
       {children}
     </button>

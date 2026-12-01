@@ -124,7 +124,7 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
               </button>
             )}
             {edition.status !== 'published' && (
-              <button type="button" className="btn-ghost text-red-700" disabled={busy} onClick={remove}>
+              <button type="button" className="btn-ghost text-danger" disabled={busy} onClick={remove}>
                 ลบ
               </button>
             )}
@@ -132,7 +132,7 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
         }
       />
       {missing > 0 && (
-        <p role="status" className="mb-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <p role="status" className="mb-4 rounded-lg bg-warn-soft px-4 py-3 text-sm text-warn">
           มี {missing} บทความในฉบับนี้ที่ยังไม่เผยแพร่ ผู้อ่านจะไม่เห็นจุดข่าวของบทความเหล่านี้จนกว่าจะเผยแพร่
         </p>
       )}
@@ -140,14 +140,14 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
       <div className="grid gap-6 lg:grid-cols-[13rem_1fr]">
         <div className="space-y-4">
           <Card className="p-3">
-            <h2 className="mb-2 font-display font-semibold">หน้า ({edition.pages.length})</h2>
+            <h2 className="mb-2 font-semibold">หน้า ({edition.pages.length})</h2>
             <ol className="space-y-2">
               {edition.pages.map((p, i) => (
-                <li key={p.id} className={`rounded-lg border-2 p-1.5 ${p.id === page?.id ? 'border-accent' : 'border-transparent'}`}>
+                <li key={p.id} className={`rounded-lg border-2 p-1.5 ${p.id === page?.id ? 'border-accent-line' : 'border-transparent'}`}>
                   <button type="button" className="block w-full" onClick={() => setPageId(p.id)} aria-current={p.id === page?.id ? 'page' : undefined}>
                     <img src={p.imageUrl} alt={`หน้า ${p.pageNumber}`} className="w-full rounded bg-paper-dark" />
                   </button>
-                  <div className="mt-1 flex items-center justify-between text-xs">
+                  <div className="mt-1 flex items-center justify-between text-[13px]">
                     <span className="font-semibold">
                       หน้า {p.pageNumber} · {p.hotspots.length} จุด
                     </span>
@@ -158,7 +158,7 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
                       <button type="button" className="p-1 disabled:opacity-30" aria-label={`เลื่อนหน้า ${p.pageNumber} ลง`} disabled={i === edition.pages.length - 1 || busy} onClick={() => movePage(i, 1)}>
                         <ArrowDown />
                       </button>
-                      <button type="button" className="p-1 text-red-700" aria-label={`ลบหน้า ${p.pageNumber}`} disabled={busy} onClick={() => deletePage(p.id, p.pageNumber)}>
+                      <button type="button" className="p-1 text-danger" aria-label={`ลบหน้า ${p.pageNumber}`} disabled={busy} onClick={() => deletePage(p.id, p.pageNumber)}>
                         <CloseIcon className="size-4" />
                       </button>
                     </span>
@@ -167,7 +167,7 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
               ))}
             </ol>
             <button type="button" className="btn-secondary mt-3 w-full" onClick={() => setPicker('page')} disabled={busy}>
-              + เพิ่มหน้า
+              เพิ่มหน้า
             </button>
           </Card>
         </div>
@@ -175,7 +175,7 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
         <div className="min-w-0 space-y-6">
           {page ? (
             <Card>
-              <h2 className="mb-3 font-display text-lg font-semibold">จุดข่าว · หน้า {page.pageNumber}</h2>
+              <h2 className="mb-3 text-base font-semibold">จุดข่าว · หน้า {page.pageNumber}</h2>
               <HotspotEditor
                 key={page.id + JSON.stringify(page.hotspots.map((h) => h.id))}
                 page={page}
@@ -192,7 +192,7 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
 
           <div className="grid gap-6 xl:grid-cols-2">
             <Card>
-              <h2 className="mb-3 font-display text-lg font-semibold">ข้อมูลฉบับ</h2>
+              <h2 className="mb-3 text-base font-semibold">ข้อมูลฉบับ</h2>
               <form onSubmit={saveDetails} className="space-y-3">
                 <Field label="ชื่อฉบับ" htmlFor="ed-title">
                   <input id="ed-title" className="input" required maxLength={200} value={details.title} onChange={(e) => setDetails({ ...details, title: e.target.value })} />

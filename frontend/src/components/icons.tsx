@@ -32,6 +32,11 @@ export const ChevronRight = ({ className = 'size-4' }: IconProps) => (
     <path d="m9 6 6 6-6 6" />
   </svg>
 )
+export const ChevronDown = ({ className = 'size-4' }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+)
 export const ArrowLeft = ({ className = 'size-4' }: IconProps) => (
   <svg {...base} className={className}>
     <path d="M19 12H5M11 6l-6 6 6 6" />
@@ -129,5 +134,15 @@ export const XLogoIcon = ({ className = 'size-4' }: IconProps) => (
 export const LineIcon = ({ className = 'size-4' }: IconProps) => (
   <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
     <path d="M12 3C6.5 3 2 6.6 2 11c0 4 3.5 7.3 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3m-5.2 10.4H4.9a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 1 0v3.4h1.4a.5.5 0 0 1 0 1m2-.5a.5.5 0 0 1-1 0V9a.5.5 0 0 1 1 0zm4.6 0a.5.5 0 0 1-.9.3l-2-2.7v2.4a.5.5 0 0 1-1 0V9a.5.5 0 0 1 .9-.3l2 2.7V9a.5.5 0 0 1 1 0zm3.1-2.5a.5.5 0 0 1 0 1h-1.4v.9h1.4a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 .5-.5h1.9a.5.5 0 0 1 0 1h-1.4v.9z" />
+  </svg>
+)
+export const PlusIcon = ({ className = 'size-4' }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+)
+export const LogoutIcon = ({ className = 'size-4' }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
   </svg>
 )

@@ -69,7 +69,7 @@ export function UsersPage() {
               setModal({ kind: 'create' })
             }}
           >
-            + เพิ่มผู้ใช้
+            เพิ่มผู้ใช้
           </button>
         }
       />
@@ -77,27 +77,27 @@ export function UsersPage() {
       {loading && !data && <LoadingState />}
       {error !== undefined && <ErrorState error={error} onRetry={reload} />}
       {data && (
-        <div className="overflow-x-auto rounded-xl border border-rule bg-white">
-          <table className="w-full min-w-[760px] text-sm">
-            <thead className="border-b border-rule bg-paper-dark/60 text-left text-xs text-ink-soft">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-190 text-[15px] [&_td:first-child]:pl-0 [&_td:last-child]:pr-0 [&_th:first-child]:pl-0 [&_th:last-child]:pr-0">
+            <thead className="border-y border-rule-strong text-left text-[13px] whitespace-nowrap text-ink-soft">
               <tr>
-                <th className="px-4 py-2.5">ชื่อ</th>
-                <th className="px-4 py-2.5">บทบาท</th>
-                <th className="px-4 py-2.5">สถานะ</th>
-                <th className="px-4 py-2.5">เข้าสู่ระบบล่าสุด</th>
-                <th className="px-4 py-2.5" />
+                <th className="px-3 py-2 font-medium">ชื่อ</th>
+                <th className="px-3 py-2 font-medium">บทบาท</th>
+                <th className="px-3 py-2 font-medium">สถานะ</th>
+                <th className="px-3 py-2 font-medium">เข้าสู่ระบบล่าสุด</th>
+                <th className="px-3 py-2 font-medium" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-rule">
+            <tbody className="divide-y divide-rule border-b border-rule">
               {data.data.map((u) => (
                 <tr key={u.id} className={u.isActive ? '' : 'text-ink-soft'}>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-3">
                     <span className="block font-medium">
-                      {u.name} {u.id === me?.id && <span className="text-xs text-accent">(คุณ)</span>}
+                      {u.name} {u.id === me?.id && <span className="text-[13px] text-accent">(คุณ)</span>}
                     </span>
-                    <span className="text-xs text-ink-soft">{u.email}</span>
+                    <span className="text-[13px] text-ink-soft">{u.email}</span>
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-3">
                     {canManage(u) ? (
                       <select
                         aria-label={`บทบาทของ ${u.name}`}
@@ -113,15 +113,15 @@ export function UsersPage() {
                       (ROLE_LABEL[u.role] ?? `${u.role} (บัญชีเก่า)`)
                     )}
                   </td>
-                  <td className="px-4 py-2.5">{u.isActive ? <span className="text-green-700">ใช้งาน</span> : 'ปิดบัญชี'}</td>
-                  <td className="px-4 py-2.5 whitespace-nowrap">{u.lastLoginAt ? formatDateTime(u.lastLoginAt) : '—'}</td>
-                  <td className="px-4 py-2.5 text-right whitespace-nowrap">
+                  <td className="px-3 py-3">{u.isActive ? <span className="text-accent-dark">ใช้งาน</span> : 'ปิดบัญชี'}</td>
+                  <td className="px-3 py-3 whitespace-nowrap">{u.lastLoginAt ? formatDateTime(u.lastLoginAt) : '—'}</td>
+                  <td className="px-3 py-3 text-right whitespace-nowrap">
                     {canManage(u) && (
                       <>
                         <button type="button" className="btn-ghost py-1" onClick={() => { setForm({ ...form, password: '' }); setModal({ kind: 'password', user: u }) }}>
                           ตั้งรหัสผ่านใหม่
                         </button>
-                        <button type="button" className={`btn-ghost py-1 ${u.isActive ? 'text-red-700' : ''}`} onClick={() => toggleActive(u)}>
+                        <button type="button" className={`btn-ghost py-1 ${u.isActive ? 'text-danger' : ''}`} onClick={() => toggleActive(u)}>
                           {u.isActive ? 'ปิดบัญชี' : 'เปิดบัญชี'}
                         </button>
                       </>

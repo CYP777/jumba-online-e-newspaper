@@ -38,7 +38,7 @@ export function ProfilePage() {
           </dl>
         </Card>
         <Card>
-          <h2 className="mb-3 font-display font-semibold">เปลี่ยนรหัสผ่าน</h2>
+          <h2 className="mb-3 font-semibold">เปลี่ยนรหัสผ่าน</h2>
           <form onSubmit={submit} className="space-y-3">
             <Field label="รหัสผ่านปัจจุบัน" htmlFor="p-current">
               <input id="p-current" type="password" className="input" required value={form.currentPassword} onChange={(e) => setForm({ ...form, currentPassword: e.target.value })} autoComplete="current-password" />

@@ -18,7 +18,7 @@ export function ArticlePicker({ open, onClose, onSelect }: { open: boolean; onCl
   return (
     <Modal open={open} onClose={onClose} title="เลือกบทความ" size="lg">
       <input type="search" aria-label="ค้นหาบทความ" className="input" placeholder="ค้นหาหัวข้อ…" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
-      <p className="mt-2 text-xs text-ink-soft">บทความที่ยังไม่เผยแพร่จะแสดงบนหน้าหนังสือพิมพ์เมื่อเผยแพร่แล้วเท่านั้น</p>
+      <p className="mt-2 text-[13px] text-ink-soft">บทความที่ยังไม่เผยแพร่จะแสดงบนหน้าหนังสือพิมพ์เมื่อเผยแพร่แล้วเท่านั้น</p>
       {loading && !data && <LoadingState />}
       <ul className="mt-3 divide-y divide-rule">
         {items.map((a) => (
@@ -33,7 +33,7 @@ export function ArticlePicker({ open, onClose, onSelect }: { open: boolean; onCl
             >
               <span className="min-w-0 flex-1">
                 <span className="line-clamp-1 font-medium">{a.title}</span>
-                <span className="text-xs text-ink-soft">
+                <span className="text-[13px] text-ink-soft">
                   {a.categoryId?.name} · {formatDate(a.publishedAt ?? a.updatedAt)}
                 </span>
               </span>
