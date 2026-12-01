@@ -1,20 +1,17 @@
 import mongoose from "mongoose";
+import { logger } from "../common/logger";
+import { env, isProduction } from "./env";
 
 const connectDatabase = async (): Promise<void> => {
-  try {
-    const mongoUri = process.env.MONGODB_URI;
+  // In production, indexes are built explicitly (npm run db:indexes) instead of on every boot.
+  mongoose.set("autoIndex", !isProduction);
+  mongoose.set("strictQuery", true);
 
-    if (!mongoUri) {
-      throw new Error("MONGODB_URI is not defined");
-    }
+  mongoose.connection.on("disconnected", () => logger.warn("MongoDB disconnected"));
+  mongoose.connection.on("reconnected", () => logger.info("MongoDB reconnected"));
 
-    await mongoose.connect(mongoUri);
-
-    console.log("MongoDB connected successfully");
-  } catch (error) {
-    console.error("MongoDB connection failed:", error);
-    process.exit(1);
-  }
+  await mongoose.connect(env.MONGODB_URI);
+  logger.info("MongoDB connected");
 };
 
 export default connectDatabase;

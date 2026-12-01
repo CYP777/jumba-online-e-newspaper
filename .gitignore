@@ -161,3 +161,12 @@ dist/
 .env
 *.log
 .DS_Store
+!.env.example
+
+# Production secrets and local backups
+.env.production
+backups/
+!.env.production.example
+*.png
+*.jpg
+*.jpeg
