@@ -2,8 +2,28 @@ import type { ErrorRequestHandler, RequestHandler } from "express";
 import mongoose from "mongoose";
 import { ZodError } from "zod";
 import { isProduction } from "../config/env";
-import { HttpError } from "./errors";
+import { forbidden, HttpError } from "./errors";
 import { logger } from "./logger";
+
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+
+/**
+ * CSRF guard: browsers must send state-changing requests from this exact origin. Both apps call
+ * the API same-origin (Nginx in production, the Vite proxy in development), so no cross-origin
+ * caller is legitimate. Exact origin, not just same site: the public site shares the parent
+ * domain with the admin CMS and must not be able to act with staff cookies.
+ * Non-browser clients send neither header and are unaffected.
+ */
+export const sameOriginOnly: RequestHandler = (req, _res, next) => {
+  if (SAFE_METHODS.has(req.method)) return next();
+  const origin = req.get("origin");
+  const fetchSite = req.get("sec-fetch-site");
+  const crossOrigin = origin
+    ? origin !== `${req.protocol}://${req.get("host")}`
+    : fetchSite !== undefined && fetchSite !== "same-origin" && fetchSite !== "none";
+  if (crossOrigin) throw forbidden("Cross-origin request rejected");
+  next();
+};
 
 export const requestLogger: RequestHandler = (req, res, next) => {
   const start = process.hrtime.bigint();

@@ -80,7 +80,6 @@ Dev server ของ Vite ส่งต่อ `/api` และ `/uploads` ไป�
 | `REDIS_URL` | `redis://localhost:6379` | Redis สำหรับ BullMQ |
 | `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` | — (บังคับ, ≥32 ตัวอักษร) | ห้ามใช้ค่าเดียวกัน |
 | `JWT_ACCESS_TTL` / `JWT_REFRESH_TTL` | `15m` / `7d` | อายุ token |
-| `CORS_ORIGINS` | `http://localhost:5173` | origin ที่อนุญาต คั่นด้วย comma |
 | `UPLOAD_DIR` / `UPLOAD_MAX_BYTES` | `uploads` / `10485760` | ที่เก็บรูปและขนาดสูงสุด |
 | `TRUST_PROXY` | `false` | ตั้ง `true` เมื่ออยู่หลัง Nginx |
 | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` / `SEED_ADMIN_NAME` | — | ใช้ตอน `npm run seed` เท่านั้น |

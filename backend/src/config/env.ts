@@ -11,17 +11,6 @@ const schema = z.object({
   MONGODB_URI: z.string().min(1),
   REDIS_URL: z.string().min(1).default("redis://localhost:6379"),
 
-  // Comma-separated list of allowed browser origins.
-  CORS_ORIGINS: z
-    .string()
-    .default("http://localhost:5173")
-    .transform((v) =>
-      v
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean),
-    ),
-
   JWT_ACCESS_SECRET: z.string().min(32, "must be at least 32 characters"),
   JWT_REFRESH_SECRET: z.string().min(32, "must be at least 32 characters"),
   JWT_ACCESS_TTL: duration.default("15m"),
@@ -41,7 +30,12 @@ const schema = z.object({
   SEED_ADMIN_NAME: z.string().default("Super Admin"),
 });
 
-const parsed = schema.safeParse(process.env);
+const parsed = schema
+  .refine((e) => e.JWT_ACCESS_SECRET !== e.JWT_REFRESH_SECRET, {
+    path: ["JWT_REFRESH_SECRET"],
+    message: "must differ from JWT_ACCESS_SECRET",
+  })
+  .safeParse(process.env);
 
 if (!parsed.success) {
   console.error("Invalid environment configuration:");
