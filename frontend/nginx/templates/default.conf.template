@@ -1,0 +1,126 @@
+# Rendered at container start: PUBLIC_DOMAIN and ADMIN_DOMAIN come from the environment.
+# Nginx's own $variables are left untouched.
+
+limit_req_zone $binary_remote_addr zone=api:10m rate=20r/s;
+limit_req_zone $binary_remote_addr zone=login:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=beacon:10m rate=2r/s;
+limit_req_status 429;
+
+upstream api {
+    server api:3000;
+    keepalive 16;
+}
+
+server_tokens off;
+gzip on;
+gzip_comp_level 5;
+gzip_min_length 1024;
+gzip_types text/css application/javascript application/json image/svg+xml;
+
+# HTTP: Let's Encrypt challenges, everything else redirects to HTTPS.
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# Unknown hostnames over HTTPS are refused.
+server {
+    listen 443 ssl default_server;
+    listen [::]:443 ssl default_server;
+    server_name _;
+    include /etc/nginx/snippets/tls.conf;
+    return 444;
+}
+
+# ───────────────────────── Public reader site ─────────────────────────
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name ${PUBLIC_DOMAIN};
+    include /etc/nginx/snippets/tls.conf;
+
+    root /usr/share/nginx/public;
+
+    # Readers have no accounts: authentication, CMS and write endpoints do not exist here.
+    location ~ ^/api/(auth|admin|media|notifications)(/|$) {
+        return 404;
+    }
+
+    # The only write a reader makes: the anonymous page-view beacon.
+    location = /api/analytics/views {
+        limit_except POST { deny all; }
+        limit_req zone=beacon burst=10 nodelay;
+        include /etc/nginx/snippets/proxy-api.conf;
+    }
+
+    # Everything else is read-only.
+    location /api/ {
+        limit_except GET { deny all; }
+        limit_req zone=api burst=40 nodelay;
+        include /etc/nginx/snippets/proxy-api.conf;
+    }
+
+    include /etc/nginx/snippets/uploads.conf;
+
+    location /assets/ {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files $uri =404;
+    }
+
+    location / {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header Cache-Control "no-cache" always;
+        try_files $uri /index.html;
+    }
+}
+
+# ───────────────────────── Admin CMS ─────────────────────────
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name ${ADMIN_DOMAIN};
+    include /etc/nginx/snippets/tls.conf;
+
+    # Optional network restriction (VPN / office IPs): edit snippets/admin-access.conf.
+    include /etc/nginx/snippets/admin-access.conf;
+
+    root /usr/share/nginx/admin;
+    client_max_body_size 12m; # media uploads (API limit is UPLOAD_MAX_BYTES)
+
+    location = /api/auth/login {
+        limit_req zone=login burst=5 nodelay;
+        include /etc/nginx/snippets/proxy-api.conf;
+    }
+
+    location /api/ {
+        limit_req zone=api burst=40 nodelay;
+        include /etc/nginx/snippets/proxy-api.conf;
+    }
+
+    include /etc/nginx/snippets/uploads.conf;
+
+    location /assets/ {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files $uri =404;
+    }
+
+    location / {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Cache-Control "no-cache" always;
+        try_files $uri /admin.html;
+    }
+}
