@@ -13,7 +13,7 @@ export function EditionPage() {
     [id],
   )
 
-  if (loading && !data) return <LoadingState label="กำลังโหลดหนังสือพิมพ์…" />
+  if (loading && !data) return <LoadingState label="กำลังโหลด…" />
   if (error instanceof ApiError && error.status === 404) {
     return (
       <EmptyState title="ไม่พบฉบับนี้">

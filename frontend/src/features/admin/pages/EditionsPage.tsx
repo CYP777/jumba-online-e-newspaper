@@ -28,7 +28,7 @@ export function EditionsPage() {
         method: 'POST',
         body: { title: form.title, editionDate: form.editionDate, ...(form.editionNumber ? { editionNumber: Number(form.editionNumber) } : {}) },
       })
-      feedback.success('สร้างฉบับแล้ว เพิ่มหน้าหนังสือพิมพ์ต่อได้เลย')
+      feedback.success('สร้างฉบับแล้ว เพิ่มหน้าสรุปข่าวรายวันต่อได้เลย')
       navigate(`/editions/${res.data.id}`)
     } catch (err) {
       feedback.error(err)

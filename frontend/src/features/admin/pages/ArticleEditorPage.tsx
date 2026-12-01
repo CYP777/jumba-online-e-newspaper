@@ -215,7 +215,7 @@ function Editor({ article, categories, onReload }: { article: Article | null; ca
             <Field label="หัวข้อรอง" htmlFor="subtitle">
               <input id="subtitle" className="input" maxLength={300} value={form.subtitle} onChange={(e) => set('subtitle', e.target.value)} />
             </Field>
-            <Field label="สรุปย่อ" htmlFor="summary" hint="แสดงในรายการข่าวและบนหน้าหนังสือพิมพ์">
+            <Field label="สรุปย่อ" htmlFor="summary" hint="แสดงในรายการข่าวและบนหน้าสรุปข่าวรายวัน">
               <textarea id="summary" className="input min-h-20" maxLength={1000} value={form.summary} onChange={(e) => set('summary', e.target.value)} />
             </Field>
             <div>

@@ -39,7 +39,7 @@ export function PublicLayout() {
 
   const links = [
     { to: '/', label: 'ข่าว' },
-    { to: '/newspaper', label: 'หนังสือพิมพ์' },
+    { to: '/newspaper', label: 'สรุปข่าวรายวัน' },
     ...categories.map((c) => ({ to: `/category/${c.slug}`, label: c.name })),
   ]
 
@@ -125,7 +125,7 @@ export function PublicLayout() {
               </button>
             </div>
             <ul className="flex-1 overflow-y-auto py-2">
-              {[...links.slice(0, 2), { to: '/archive', label: 'หนังสือพิมพ์ฉบับย้อนหลัง' }, ...links.slice(2), { to: '/bookmarks', label: 'ข่าวที่บันทึกไว้' }].map((l) => (
+              {[...links.slice(0, 2), { to: '/archive', label: 'สรุปข่าวรายวันฉบับย้อนหลัง' }, ...links.slice(2), { to: '/bookmarks', label: 'ข่าวที่บันทึกไว้' }].map((l) => (
                 <li key={l.to}>
                   <NavLink
                     to={l.to}

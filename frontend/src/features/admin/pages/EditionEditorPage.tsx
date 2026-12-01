@@ -200,7 +200,7 @@ function EditionEditor({ edition, reload }: { edition: EditionView; reload: () =
             </Card>
           ) : (
             <Card>
-              <p className="py-10 text-center text-ink-soft">เพิ่มหน้าหนังสือพิมพ์หน้าแรกจากคลังสื่อเพื่อเริ่มวางจุดข่าว</p>
+              <p className="py-10 text-center text-ink-soft">เพิ่มหน้าสรุปข่าวรายวันจากคลังสื่อเพื่อเริ่มวางจุดข่าว</p>
             </Card>
           )}
 

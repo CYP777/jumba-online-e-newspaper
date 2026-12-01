@@ -20,24 +20,24 @@ export function NewspaperPage() {
       {/* Soft green glow behind the content card. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-80 -z-10 h-[900px] bg-[radial-gradient(60%_50%_at_10%_40%,rgba(22,163,74,0.16),transparent_70%),radial-gradient(50%_45%_at_95%_30%,rgba(22,163,74,0.14),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-80 -z-10 h-225 bg-[radial-gradient(60%_50%_at_10%_40%,rgba(22,163,74,0.16),transparent_70%),radial-gradient(50%_45%_at_95%_30%,rgba(22,163,74,0.14),transparent_70%)]"
       />
-      <Breadcrumb items={[{ label: 'หนังสือพิมพ์' }]} />
+      <Breadcrumb items={[{ label: 'สรุปข่าวรายวัน' }]} />
 
       <section className="mx-auto max-w-6xl px-4 pt-12 pb-10 text-center">
         <p className="font-display text-3xl font-semibold tracking-wider text-accent sm:text-4xl">JUMBA ONLINE</p>
         <h1 className="mt-1 font-slab text-5xl leading-none font-black tracking-tight text-ink sm:text-7xl">
-          E<span className="mx-1 inline-block size-[0.22em] translate-y-[-0.1em] bg-accent align-middle" aria-hidden />
-          <span className="sr-only">-</span>Newspaper
+          Daily E<span className="mx-1 inline-block size-[0.22em] translate-y-[-0.1em] bg-accent align-middle" aria-hidden />
+          <span className="sr-only">-</span>Newspaper 
         </h1>
         <p className="mt-5 font-display text-lg font-medium text-accent-dark sm:text-xl">
-          หนังสือพิมพ์ Jumba Online ฉบับดิจิทัล อ่านครบทุกข่าว ทุกหน้า ฟรี
+          สรุปข่าวรายวัน Jumba Online สไตล์หนังสือพิมพ์หน้า 1 อ่านฟรี
         </p>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16">
-        <div className="rounded-[2rem] bg-white p-4 shadow-[0_10px_40px_rgba(0,0,0,0.08)] ring-1 ring-black/5 sm:p-6">
-          {loading && !data && <LoadingState label="กำลังโหลดหนังสือพิมพ์…" />}
+        <div className="rounded-4xl bg-white p-4 shadow-[0_10px_40px_rgba(0,0,0,0.08)] ring-1 ring-black/5 sm:p-6">
+          {loading && !data && <LoadingState label="กำลังโหลด…" />}
           {error !== undefined && <ErrorState error={error} onRetry={reload} />}
           {data && !latest && <EmptyState title="ยังไม่มีฉบับที่เผยแพร่">กรุณากลับมาใหม่ภายหลัง</EmptyState>}
           {latest && (
@@ -67,7 +67,7 @@ function TodayCard({ edition, options }: { edition: EditionSummary; options: Edi
         </label>
         <select
           id="edition-picker"
-          className="btn-pill cursor-pointer appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23111%22%20stroke-width=%223%22%3E%3Cpath%20d=%22m6%209%206%206%206-6%22/%3E%3C/svg%3E')] bg-[length:14px] bg-[right_14px_center] bg-no-repeat pr-10 hover:bg-white hover:text-ink"
+          className="btn-pill cursor-pointer appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23111%22%20stroke-width=%223%22%3E%3Cpath%20d=%22m6%209%206%206%206-6%22/%3E%3C/svg%3E')] bg-size-[14px] bg-position-[right_14px_center] bg-no-repeat pr-10 hover:bg-white hover:text-ink"
           value=""
           onChange={(e) => e.target.value && navigate(e.target.value)}
         >
@@ -82,7 +82,7 @@ function TodayCard({ edition, options }: { edition: EditionSummary; options: Edi
       </div>
       <p className="mt-2 text-sm text-ink-soft">
         {formatEditionDate(edition.editionDate)}
-        {edition.editionNumber ? ` · ฉบับที่ ${edition.editionNumber}` : ''} · {edition.pageCount} หน้า
+        {edition.editionNumber ? ` · ฉบับที่ ${edition.editionNumber}` : ''}
       </p>
 
       <Link to={`/editions/${edition.id}`} className="group mt-6 block" aria-label={`อ่าน${edition.title}`}>
@@ -95,7 +95,7 @@ function TodayCard({ edition, options }: { edition: EditionSummary; options: Edi
               style={{ aspectRatio: front.imageWidth && front.imageHeight ? `${front.imageWidth} / ${front.imageHeight}` : '2 / 3' }}
             />
           ) : (
-            <div className="aspect-[2/3] bg-paper-dark" />
+            <div className="aspect-2/3 bg-paper-dark" />
           )}
         </div>
       </Link>
@@ -112,7 +112,7 @@ function LatestPanel({ editions }: { editions: EditionSummary[] }) {
   return (
     <section aria-labelledby="latest-heading" className="rounded-3xl bg-ink p-5 sm:p-7">
       <h2 id="latest-heading" className="text-center font-display text-2xl font-semibold text-white sm:text-3xl">
-        หนังสือพิมพ์ฉบับล่าสุด
+        สรุปข่าวรายวันฉบับล่าสุด
       </h2>
       {editions.length === 0 ? (
         <p className="mt-10 text-center text-white/70">ยังไม่มีฉบับก่อนหน้า</p>
