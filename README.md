@@ -1,6 +1,6 @@
 # Jumba Online
 
-หนังสือพิมพ์รายวันฉบับดิจิทัล: เว็บผู้อ่าน (หน้าหนึ่งแบบกดข่าวได้, Split View, ฉบับย้อนหลัง) และระบบจัดการกองบรรณาธิการ (บทความ, ขั้นตอนอนุมัติ, ฉบับหนังสือพิมพ์, ตัววางจุดข่าว, คลังสื่อ, ผู้ใช้)
+สรุปข่าวรายวันฉบับดิจิทัล: เว็บผู้อ่าน (หน้าสรุปข่าวแบบกดข่าวได้, Split View, ฉบับย้อนหลัง) และระบบจัดการกองบรรณาธิการ (บทความ, ขั้นตอนอนุมัติ, สรุปข่าวประจำวัน, ตัววางจุดข่าว, คลังสื่อ, ผู้ใช้)
 
 | ส่วน | เทคโนโลยี |
 |---|---|
@@ -80,7 +80,6 @@ Dev server ของ Vite ส่งต่อ `/api` และ `/uploads` ไป�
 | `REDIS_URL` | `redis://localhost:6379` | Redis สำหรับ BullMQ |
 | `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` | — (บังคับ, ≥32 ตัวอักษร) | ห้ามใช้ค่าเดียวกัน |
 | `JWT_ACCESS_TTL` / `JWT_REFRESH_TTL` | `15m` / `7d` | อายุ token |
-| `CORS_ORIGINS` | `http://localhost:5173` | origin ที่อนุญาต คั่นด้วย comma |
 | `UPLOAD_DIR` / `UPLOAD_MAX_BYTES` | `uploads` / `10485760` | ที่เก็บรูปและขนาดสูงสุด |
 | `TRUST_PROXY` | `false` | ตั้ง `true` เมื่ออยู่หลัง Nginx |
 | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` / `SEED_ADMIN_NAME` | — | ใช้ตอน `npm run seed` เท่านั้น |
@@ -173,7 +172,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.production exec backup
 | Auth (ทีมงาน) | `POST /auth/login` `POST /auth/refresh` `POST /auth/logout` `GET /auth/me` `POST /auth/password` |
 | บทความ | `GET /articles` (`view=manage` สำหรับทีมงาน, `q`, `category`, `status`, `ids`) `GET /articles/:id` `GET /articles/slug/:slug` `POST /articles` `PATCH /articles/:id` `DELETE /articles/:id` `POST /articles/:id/{submit,approve,reject,publish,unpublish,archive}` |
 | หมวดหมู่ | `GET/POST /categories` `PATCH/DELETE /categories/:id` |
-| ฉบับหนังสือพิมพ์ | `GET /editions` `GET /editions/current` `GET /editions/:id` (`preview=true` สำหรับบรรณาธิการ) `POST/PATCH/DELETE /editions/:id` `POST /editions/:id/{publish,archive}` |
+| สรุปข่าวประจำวัน | `GET /editions` `GET /editions/current` `GET /editions/:id` (`preview=true` สำหรับบรรณาธิการ) `POST/PATCH/DELETE /editions/:id` `POST /editions/:id/{publish,archive}` |
 | หน้าและจุดข่าว | `GET/POST /editions/:id/pages` `PUT /editions/:id/pages/order` `PATCH/DELETE /pages/:id` `GET/POST/PUT /pages/:id/hotspots` `PATCH/DELETE /hotspots/:id` |
 | สื่อ | `POST /media/upload` `GET /media` `GET /media/:id/usage` `PATCH/DELETE /media/:id` |
 | ผู้ดูแล | `GET /admin/dashboard` `GET /admin/analytics` `GET/POST /admin/users` `PATCH /admin/users/:id` `PATCH /admin/users/:id/role` `POST /admin/users/:id/password` `GET/PATCH /admin/settings` `GET /admin/audit-logs` |

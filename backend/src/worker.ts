@@ -3,11 +3,11 @@ import mongoose from "mongoose";
 import { logger } from "./common/logger";
 import connectDatabase from "./config/database";
 import { createQueue, JOBS, QUEUE_NAME, redisConnection } from "./jobs/queue";
-import { publishDueArticles } from "./jobs/scheduled-publishing";
+import { publishDueContent } from "./jobs/scheduled-publishing";
 
 /**
  * Background worker process (run separately from the API: `npm run worker`).
- * A repeatable job checks for due scheduled articles every minute, so publication is
+ * A repeatable job checks for due scheduled articles and editions every minute, so publication is
  * correct even if a schedule is changed or the worker was down at the scheduled time.
  */
 const start = async () => {
@@ -23,7 +23,7 @@ const start = async () => {
   const worker = new Worker(
     QUEUE_NAME,
     async (job) => {
-      if (job.name === JOBS.publishScheduled) return { published: await publishDueArticles() };
+      if (job.name === JOBS.publishScheduled) return { published: await publishDueContent() };
       throw new Error(`Unknown job ${job.name}`);
     },
     { connection: redisConnection, concurrency: 1 },
@@ -34,7 +34,7 @@ const start = async () => {
   logger.info("Worker started", { queue: QUEUE_NAME });
 
   // Catch up immediately on boot instead of waiting for the first tick.
-  await publishDueArticles();
+  await publishDueContent();
 
   const shutdown = async (signal: string) => {
     logger.info(`Received ${signal}, stopping worker`);

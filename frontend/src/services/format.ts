@@ -27,3 +27,10 @@ export const formatShortEditionDate = (iso?: string) => (iso ? shortEditionFmt.f
 
 /** Today's calendar date in Thailand as YYYY-MM-DD (the edition date convention). */
 export const todayInThailand = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date())
+
+/** A time as a local datetime-local input value ("YYYY-MM-DDTHH:mm"). */
+export const toLocalInput = (date: Date | string) => {
+  const d = new Date(date)
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
+}
+export const localNow = () => toLocalInput(new Date())

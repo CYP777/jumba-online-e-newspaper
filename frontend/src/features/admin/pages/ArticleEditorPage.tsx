@@ -3,7 +3,7 @@ import { Link, useBlocker, useNavigate, useParams } from 'react-router'
 import { ErrorState, LoadingState } from '../../../components/states'
 import { useAsync } from '../../../hooks/useAsync'
 import { ApiError, getData, request } from '../../../services/api'
-import { formatDateTime } from '../../../services/format'
+import { formatDateTime, localNow } from '../../../services/format'
 import type { Article, Category } from '../../../types'
 import { ArticleReader } from '../../articles/ArticleReader'
 import { EDITORIAL_ROLES, hasRole, useAuth } from '../../auth/auth-context'
@@ -26,9 +26,6 @@ const toForm = (a: Article): Form => ({
   featuredImage: a.featuredImage,
   categoryId: a.categoryId?.id ?? '',
 })
-
-/** Current local time as a datetime-local value. */
-const localNow = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
 
 type Action = 'submit' | 'approve' | 'reject' | 'publish' | 'unpublish' | 'archive'
 
@@ -218,7 +215,7 @@ function Editor({ article, categories, onReload }: { article: Article | null; ca
             <Field label="หัวข้อรอง" htmlFor="subtitle">
               <input id="subtitle" className="input" maxLength={300} value={form.subtitle} onChange={(e) => set('subtitle', e.target.value)} />
             </Field>
-            <Field label="สรุปย่อ" htmlFor="summary" hint="แสดงในรายการข่าวและบนหน้าหนังสือพิมพ์">
+            <Field label="สรุปย่อ" htmlFor="summary" hint="แสดงในรายการข่าวและบนหน้าสรุปข่าวรายวัน">
               <textarea id="summary" className="input min-h-20" maxLength={1000} value={form.summary} onChange={(e) => set('summary', e.target.value)} />
             </Field>
             <div>

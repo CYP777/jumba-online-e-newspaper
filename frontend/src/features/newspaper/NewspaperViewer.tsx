@@ -17,7 +17,7 @@ function TapHint({ onDismiss }: { onDismiss: () => void }) {
       className="absolute inset-0 z-10 flex items-center justify-center bg-black/65 p-6 text-center text-white"
     >
       <div className="max-w-xs">
-        <p className="mt-2 text-sm text-white/90">แตะข่าวที่อยากอ่านบนหน้าหนังสือพิมพ์ เพื่ออ่านรายละเอียดข่าว</p>
+        <p className="mt-2 text-sm text-white/90">แตะข่าวที่อยากอ่านบนหน้าสรุปข่าว เพื่ออ่านรายละเอียดข่าว</p>
         <button type="button" autoFocus onClick={onDismiss} className="btn-primary mt-5 px-6">
           เข้าใจแล้ว
         </button>
@@ -116,7 +116,7 @@ export function NewspaperViewer({ edition }: { edition: EditionView }) {
       <section
         ref={paneRef}
         onScroll={onPaneScroll}
-        aria-label="หนังสือพิมพ์"
+        aria-label="สรุปข่าวรายวัน"
         className="min-w-0 lg:min-h-0 lg:overflow-y-auto"
       >
         <div className={`mx-auto px-3 py-4 sm:px-6 ${split ? 'max-w-3xl' : 'max-w-4xl'}`}>

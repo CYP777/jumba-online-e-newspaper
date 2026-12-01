@@ -1,6 +1,6 @@
 export type Role = 'SUPER_ADMIN' | 'ADMIN' | 'EDITOR' | 'AUTHOR'
 export type ArticleStatus = 'draft' | 'pending' | 'published' | 'scheduled' | 'archived'
-export type EditionStatus = 'draft' | 'published' | 'archived'
+export type EditionStatus = 'draft' | 'scheduled' | 'published' | 'archived'
 
 export interface User {
   id: string
@@ -77,6 +77,7 @@ export interface Edition {
   editionNumber?: number
   status: EditionStatus
   publishedAt?: string
+  scheduledAt?: string
   createdAt: string
   updatedAt: string
 }

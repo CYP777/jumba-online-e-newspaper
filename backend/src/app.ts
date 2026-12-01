@@ -1,5 +1,4 @@
 import cookieParser from "cookie-parser";
-import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import mongoose from "mongoose";
@@ -16,7 +15,7 @@ import { uploadDir } from "./media/media.service";
 import { notificationRouter } from "./notifications/notification.routes";
 import { categoryRouter } from "./categories/category.routes";
 import { apiLimiter, authLimiter } from "./common/rate-limit";
-import { errorHandler, notFoundHandler, requestLogger } from "./common/middleware";
+import { errorHandler, notFoundHandler, requestLogger, sameOriginOnly } from "./common/middleware";
 import { env } from "./config/env";
 
 const app = express();
@@ -24,18 +23,10 @@ const app = express();
 app.disable("x-powered-by");
 if (env.TRUST_PROXY) app.set("trust proxy", 1);
 
-app.use(helmet({ crossOriginResourcePolicy: { policy: "same-site" } }));
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow same-origin / non-browser requests (no Origin header) and whitelisted origins only.
-      if (!origin || env.CORS_ORIGINS.includes(origin)) return callback(null, true);
-      callback(null, false);
-    },
-    credentials: true,
-  }),
-);
+// No CORS: both apps reach the API same-origin, so browsers block every cross-origin read.
+app.use(helmet({ crossOriginResourcePolicy: { policy: "same-origin" } }));
 app.use(requestLogger);
+app.use(sameOriginOnly);
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 

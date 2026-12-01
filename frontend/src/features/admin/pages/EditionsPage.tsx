@@ -4,7 +4,7 @@ import { Pager } from '../../../components/Pager'
 import { EmptyState, ErrorState, LoadingState } from '../../../components/states'
 import { useAsync } from '../../../hooks/useAsync'
 import { request } from '../../../services/api'
-import { formatEditionDate, todayInThailand } from '../../../services/format'
+import { formatDateTime, formatEditionDate, todayInThailand } from '../../../services/format'
 import type { Edition, EditionSummary, Paged } from '../../../types'
 import { useFeedback } from '../components/feedback-context'
 import { Field, Modal, PageHeader, StatusBadge } from '../components/ui'
@@ -28,7 +28,7 @@ export function EditionsPage() {
         method: 'POST',
         body: { title: form.title, editionDate: form.editionDate, ...(form.editionNumber ? { editionNumber: Number(form.editionNumber) } : {}) },
       })
-      feedback.success('สร้างฉบับแล้ว เพิ่มหน้าหนังสือพิมพ์ต่อได้เลย')
+      feedback.success('สร้างฉบับแล้ว เพิ่มหน้าสรุปข่าวรายวันต่อได้เลย')
       navigate(`/editions/${res.data.id}`)
     } catch (err) {
       feedback.error(err)
@@ -65,6 +65,7 @@ export function EditionsPage() {
                 </div>
                 <p className="text-[13px] text-ink-soft">{formatEditionDate(e.editionDate)}</p>
                 <p className="text-[13px] text-ink-soft">{e.pageCount} หน้า</p>
+                {e.status === 'scheduled' && e.scheduledAt && <p className="text-[13px] text-info">เผยแพร่ {formatDateTime(e.scheduledAt)}</p>}
               </Link>
             </li>
           ))}

@@ -1,5 +1,6 @@
 import { Article } from "../articles/article.model";
 import { logger } from "../common/logger";
+import { Edition } from "../editions/edition.model";
 import { notifyUsers } from "../notifications/notification.service";
 
 /**
@@ -31,3 +32,27 @@ export const publishDueArticles = async (now = new Date()) => {
   if (published) logger.info("scheduled articles published", { count: published });
   return published;
 };
+
+/** Publishes every edition whose scheduled time has passed. Idempotent like publishDueArticles. */
+export const publishDueEditions = async (now = new Date()) => {
+  const due = await Edition.find({ status: "scheduled", scheduledAt: { $lte: now } })
+    .select("_id scheduledAt")
+    .limit(500)
+    .lean();
+
+  let published = 0;
+  for (const edition of due) {
+    const result = await Edition.updateOne(
+      { _id: edition._id, status: "scheduled", scheduledAt: edition.scheduledAt },
+      { $set: { status: "published", publishedAt: edition.scheduledAt }, $unset: { scheduledAt: 1 } },
+    );
+    published += result.modifiedCount;
+  }
+  if (published) logger.info("scheduled editions published", { count: published });
+  return published;
+};
+
+export const publishDueContent = async () => ({
+  articles: await publishDueArticles(),
+  editions: await publishDueEditions(),
+});

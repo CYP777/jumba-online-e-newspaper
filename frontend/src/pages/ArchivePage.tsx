@@ -38,11 +38,11 @@ export function ArchivePage() {
 
   return (
     <>
-    <Breadcrumb items={[{ label: 'หนังสือพิมพ์', to: '/newspaper' }, { label: 'ฉบับย้อนหลัง' }]} />
+    <Breadcrumb items={[{ label: 'สรุปข่าวรายวัน', to: '/newspaper' }, { label: 'ฉบับย้อนหลัง' }]} />
     <div className="mx-auto max-w-6xl px-4 py-10">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-3">
         <div>
-          <h1 className="font-display text-3xl font-semibold">หนังสือพิมพ์ฉบับย้อนหลัง</h1>
+          <h1 className="font-display text-3xl font-semibold">สรุปข่าวรายวันฉบับย้อนหลัง</h1>
           {data && <p className="mt-1 text-sm text-ink-soft">ทั้งหมด {data.pagination.total} ฉบับ</p>}
         </div>
         <div className="flex items-end gap-2">

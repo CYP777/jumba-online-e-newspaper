@@ -26,6 +26,13 @@ export const updateEditionSchema = createEditionSchema.partial().extend({
   articleIds: z.array(objectId).max(200).optional(),
 });
 
+export const publishEditionSchema = z
+  .object({
+    // Optional future publication time → "scheduled".
+    publishAt: z.coerce.date().optional(),
+  })
+  .default({});
+
 export const listEditionsQuery = paginationQuery.extend({
   from: editionDate.optional(),
   to: editionDate.optional(),

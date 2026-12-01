@@ -1,7 +1,7 @@
 import { type InferSchemaType, Schema, model } from "mongoose";
 import { withJson } from "../common/schema";
 
-export const EDITION_STATUSES = ["draft", "published", "archived"] as const;
+export const EDITION_STATUSES = ["draft", "scheduled", "published", "archived"] as const;
 
 export type EditionStatus = (typeof EDITION_STATUSES)[number];
 
@@ -13,6 +13,8 @@ const editionSchema = new Schema(
     editionNumber: { type: Number, min: 1 },
     status: { type: String, enum: EDITION_STATUSES, default: "draft" },
     publishedAt: Date,
+    // When status is "scheduled", the time the worker will publish it.
+    scheduledAt: Date,
     // Ordered article references (positions within the edition). Content is never copied here.
     articleIds: [{ type: Schema.Types.ObjectId, ref: "Article" }],
     createdBy: { type: Schema.Types.ObjectId, ref: "User", required: true },
@@ -21,6 +23,7 @@ const editionSchema = new Schema(
 );
 
 editionSchema.index({ status: 1, editionDate: -1 });
+editionSchema.index({ status: 1, scheduledAt: 1 });
 
 withJson(editionSchema);
 

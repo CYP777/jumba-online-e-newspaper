@@ -3,7 +3,7 @@ import { audit } from "../audit/audit.service";
 import { authorize, optionalAuth } from "../auth/auth.middleware";
 import { EDITORIAL_ROLES } from "../common/roles";
 import { idParam } from "../common/validation";
-import { createEditionSchema, listEditionsQuery, updateEditionSchema } from "./edition.schemas";
+import { createEditionSchema, listEditionsQuery, publishEditionSchema, updateEditionSchema } from "./edition.schemas";
 import * as editions from "./edition.service";
 
 export const editionRouter = Router();
@@ -46,8 +46,9 @@ editionRouter.delete("/:id", ...authorize(...EDITORIAL_ROLES), async (req, res) 
 for (const action of ["publish", "archive"] as const) {
   editionRouter.post(`/:id/${action}`, ...authorize(...EDITORIAL_ROLES), async (req, res) => {
     const id = idParam(req.params.id);
-    const edition = await editions.setEditionStatus(req.user, id, action);
-    await audit(req, `edition.${action}`, "edition", id);
+    const body = action === "publish" ? publishEditionSchema.parse(req.body ?? {}) : {};
+    const edition = await editions.setEditionStatus(req.user, id, action, body);
+    await audit(req, `edition.${action}`, "edition", id, edition.scheduledAt ? { scheduledAt: edition.scheduledAt } : undefined);
     res.json({ success: true, data: edition });
   });
 }
