@@ -25,19 +25,19 @@ export function HomePage() {
 
   return (
     <div className="pb-16">
-      <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 pt-6">
+      <div className="page-container flex items-center gap-6 pt-6 lg:pt-4">
         <span className="h-px flex-1 bg-accent" aria-hidden />
-        <h1 className="font-display text-5xl font-bold text-accent sm:text-6xl">ข่าว</h1>
+        <h1 className="font-display text-4xl font-bold text-accent sm:text-5xl">ข่าว</h1>
         <span className="h-px flex-1 bg-accent" aria-hidden />
       </div>
       <Breadcrumb items={[{ label: 'ข่าว' }]} />
 
       {categories.data && categories.data.length > 0 && (
-        <nav aria-label="หมวดข่าว" className="mx-auto max-w-6xl px-4 pt-4">
+        <nav aria-label="หมวดข่าว" className="page-container pt-4">
           <ul className="flex flex-wrap justify-center gap-2">
             {categories.data.map((c) => (
               <li key={c.id}>
-                <Link to={`/category/${c.slug}`} className="inline-flex rounded-full bg-accent px-4 py-1.5 font-display text-[15px] text-white transition-colors hover:bg-accent-dark">
+                <Link to={`/category/${c.slug}`} className="inline-flex rounded-full bg-accent px-4 py-0.5 font-display text-[14px] text-white transition-colors hover:bg-accent-dark">
                   {c.name}
                 </Link>
               </li>
@@ -46,7 +46,7 @@ export function HomePage() {
         </nav>
       )}
 
-      <div className="mx-auto max-w-6xl px-4 pt-6">
+      <div className="page-container pt-6">
         {loading && !data && <LoadingState />}
         {error !== undefined && <ErrorState error={error} onRetry={reload} />}
         {data && articles.length === 0 && <EmptyState title="ยังไม่มีข่าวที่เผยแพร่">กรุณากลับมาใหม่ภายหลัง</EmptyState>}

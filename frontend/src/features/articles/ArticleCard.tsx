@@ -11,10 +11,10 @@ export function ArticleCard({ article, featured = false }: { article: Article; f
             src={article.featuredImage}
             alt=""
             loading="lazy"
-            className={`w-full rounded-md bg-paper-dark object-cover ${featured ? 'aspect-[16/9]' : 'aspect-[3/2]'}`}
+            className={`w-full rounded-md bg-paper-dark object-cover ${featured ? 'aspect-video' : 'aspect-3/2'}`}
           />
         ) : (
-          <div className={`w-full rounded-md bg-paper-dark ${featured ? 'aspect-[16/9]' : 'aspect-[3/2]'}`} aria-hidden />
+          <div className={`w-full rounded-md bg-paper-dark ${featured ? 'aspect-video' : 'aspect-3/2'}`} aria-hidden />
         )}
         <div className="mt-3">
           {article.categoryId?.name && <p className="kicker">{article.categoryId.name}</p>}

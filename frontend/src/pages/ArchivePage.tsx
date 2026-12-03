@@ -39,7 +39,7 @@ export function ArchivePage() {
   return (
     <>
     <Breadcrumb items={[{ label: 'สรุปข่าวรายวัน', to: '/newspaper' }, { label: 'ฉบับย้อนหลัง' }]} />
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className="page-container py-10">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-3">
         <div>
           <h1 className="font-display text-3xl font-semibold">สรุปข่าวรายวันฉบับย้อนหลัง</h1>

@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
+import { EyeIcon, EyeOffIcon } from '../../components/icons'
 import { Logo } from '../../components/Logo'
 import { errorMessage } from '../../services/api'
 import { useAuth } from '../auth/auth-context'
@@ -12,6 +13,7 @@ export function LoginPage() {
   const from = (location.state as { from?: { pathname: string; search?: string } } | null)?.from
   const target = from ? from.pathname + (from.search ?? '') : '/'
   const [form, setForm] = useState({ email: '', password: '' })
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -51,15 +53,27 @@ export function LoginPage() {
             <label htmlFor="password" className="label">
               รหัสผ่าน
             </label>
-            <input
-              id="password"
-              type="password"
-              className="input"
-              required
-              value={form.password}
-              onChange={set('password')}
-              autoComplete="current-password"
-            />
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                className="input pr-11"
+                required
+                value={form.password}
+                onChange={set('password')}
+                autoComplete="current-password"
+              />
+              <button
+                type="button"
+                className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-ink-soft hover:text-ink"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'}
+                aria-pressed={showPassword}
+                aria-controls="password"
+              >
+                {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+              </button>
+            </div>
           </div>
           {error && (
             <p role="alert" className="border-l-[3px] border-danger bg-danger-soft px-3 py-2 text-sm text-danger">

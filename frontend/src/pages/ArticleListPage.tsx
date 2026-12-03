@@ -37,7 +37,7 @@ export function ArticleListPage({ mode }: { mode: 'category' | 'search' }) {
   const heading = mode === 'category' ? (category?.name ?? 'หมวดหมู่') : q ? `ผลการค้นหา “${q}”` : 'ค้นหาข่าว'
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className="page-container py-10">
       <header className="border-b-2 border-ink pb-3">
         <h1 className="font-serif text-3xl font-bold">{heading}</h1>
         {mode === 'category' && category?.description && <p className="mt-1 text-ink-soft">{category.description}</p>}

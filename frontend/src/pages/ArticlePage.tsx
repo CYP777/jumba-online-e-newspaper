@@ -39,9 +39,9 @@ function ArticleLayout({ article }: { article: Article }) {
   const category = article.categoryId
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-4 pb-16">
+    <div className="page-container pt-4 pb-16">
       {article.featuredImage && (
-        <img src={article.featuredImage} alt="" className="aspect-[16/9] w-full bg-paper-dark object-cover lg:max-w-[calc(100%-340px)]" />
+        <img src={article.featuredImage} alt="" className="aspect-video w-full bg-paper-dark object-cover lg:aspect-21/9 lg:max-w-[calc(100%-340px)]" />
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule py-3 text-sm text-ink-soft lg:max-w-[calc(100%-340px)]">
@@ -78,7 +78,6 @@ function ArticleLayout({ article }: { article: Article }) {
               {fontSizeControl}
               <ShareButtons title={article.title} path={`/articles/${article.slug}`} />
               <BookmarkButton articleId={article.id} />
-              {article.authorId?.name && <p className="text-sm text-ink-soft md:border-t md:border-rule md:pt-3">โดย {article.authorId.name}</p>}
             </aside>
 
             <div style={{ fontSize }}>

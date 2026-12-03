@@ -1,10 +1,25 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
-import { formatEditionDate } from '../../services/format'
-import type { Article, EditionView } from '../../types'
+import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router'
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  FirstPageIcon,
+  FullscreenIcon,
+  GridIcon,
+  HomeIcon,
+  LastPageIcon,
+  NextPageIcon,
+  PrevPageIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
+} from '../../components/icons'
+import { useAsync } from '../../hooks/useAsync'
+import { request } from '../../services/api'
+import { formatEditionDate, formatShortEditionDate } from '../../services/format'
+import type { Article, EditionSummary, EditionView, Paged } from '../../types'
 import { ArticlePanel } from './ArticlePanel'
 import { NewspaperPageView } from './NewspaperPageView'
-import { ArrowRight } from '../../components/icons'
 
 const HINT_KEY = 'jumba:tap-hint-seen'
 
@@ -26,22 +41,48 @@ function TapHint({ onDismiss }: { onDismiss: () => void }) {
   )
 }
 
+const MAX_ZOOM = 3
+const toolBtn =
+  'flex size-11 items-center justify-center text-ink transition-colors hover:bg-paper-dark hover:text-accent disabled:pointer-events-none disabled:opacity-30 sm:size-12'
+const roundBtn =
+  'flex size-10 items-center justify-center rounded-full bg-accent text-white shadow-md transition-colors hover:bg-accent-dark'
+const sideArrow =
+  'absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/40 bg-[#3c4043] text-white shadow-lg transition-colors hover:bg-ink disabled:pointer-events-none disabled:opacity-0 sm:flex'
+
 /**
- * Interactive edition viewer. The selected page (?page=) and open article (?article=) live in
- * the URL, so links are shareable and the back button closes the article. The newspaper pane is
- * never unmounted when an article opens or closes, so the edition and its scroll position persist.
+ * Full-screen edition viewer: one page fitted to the screen, a page toolbar at the bottom,
+ * and an edition picker at the top. The selected page (?page=) and open article (?article=)
+ * live in the URL, so links are shareable and the back button closes the article.
  */
 export function NewspaperViewer({ edition }: { edition: EditionView }) {
+  const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const articleSlug = params.get('article')
   const pageCount = edition.pages.length
   const pageIndex = Math.min(Math.max(Number(params.get('page')) || 1, 1), Math.max(pageCount, 1)) - 1
   const page = edition.pages[pageIndex]
+  const ratio = page?.imageWidth && page.imageHeight ? page.imageWidth / page.imageHeight : 0.7
 
   const articles = useMemo(() => new Map(edition.articles.map((a) => [a.id, a])), [edition.articles])
   const activeArticle = edition.articles.find((a) => a.slug === articleSlug)
 
+  const recent = useAsync(
+    (signal) =>
+      request<Paged<EditionSummary>>('/editions', {
+        query: { limit: 30 },
+        signal,
+      }),
+    [],
+  )
+  const editionOptions = useMemo(() => {
+    const list = recent.data?.data ?? []
+    return list.some((e) => e.id === edition.id) ? list : [edition, ...list]
+  }, [recent.data, edition])
+
   const paneRef = useRef<HTMLDivElement>(null)
+  const [zoom, setZoom] = useState(1)
+  const [showGrid, setShowGrid] = useState(false)
+  const [pageInput, setPageInput] = useState('')
 
   // The guide shows until the reader dismisses it once; the browser remembers that.
   const [showHint, setShowHint] = useState(() => {
@@ -81,24 +122,27 @@ export function NewspaperViewer({ edition }: { edition: EditionView }) {
     (index: number) => {
       if (index < 0 || index >= pageCount) return
       update({ page: index === 0 ? null : String(index + 1) }, true)
-      paneRef.current?.scrollTo({ top: 0 })
+      setZoom(1)
+      setShowGrid(false)
+      paneRef.current?.scrollTo({ top: 0, left: 0 })
     },
     [pageCount, update],
   )
   const openArticle = useCallback((a: Article) => update({ article: a.slug }), [update])
   const closeArticle = useCallback(() => update({ article: null }), [update])
 
-  // Keep the reading position when the pane width changes (full width ⇄ 50/50).
-  const scrollRatio = useRef(0)
-  const onPaneScroll = () => {
-    const el = paneRef.current
-    if (el) scrollRatio.current = el.scrollTop / Math.max(1, el.scrollHeight - el.clientHeight)
+  const onGo = (e: FormEvent) => {
+    e.preventDefault()
+    const n = Number(pageInput)
+    if (Number.isInteger(n)) goToPage(n - 1)
+    setPageInput('')
   }
-  const split = !!articleSlug
-  useLayoutEffect(() => {
-    const el = paneRef.current
-    if (el) el.scrollTop = scrollRatio.current * (el.scrollHeight - el.clientHeight)
-  }, [split])
+
+  const canFullscreen = typeof document !== 'undefined' && document.fullscreenEnabled
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen()
+    else void document.documentElement.requestFullscreen()
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -106,89 +150,206 @@ export function NewspaperViewer({ edition }: { edition: EditionView }) {
       if (articleSlug || target.closest('input, textarea, select, [contenteditable]')) return
       if (e.key === 'ArrowRight') goToPage(pageIndex + 1)
       if (e.key === 'ArrowLeft') goToPage(pageIndex - 1)
+      if (e.key === 'Escape') setShowGrid(false)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [articleSlug, goToPage, pageIndex])
 
   return (
-    <div className={`lg:grid lg:h-[calc(100dvh-var(--header-h)-1px)] lg:grid-rows-[minmax(0,1fr)] ${split ? 'lg:grid-cols-2' : 'lg:grid-cols-1'}`}>
-      <section
-        ref={paneRef}
-        onScroll={onPaneScroll}
-        aria-label="สรุปข่าวรายวัน"
-        className="min-w-0 lg:min-h-0 lg:overflow-y-auto"
-      >
-        <div className={`mx-auto px-3 py-4 sm:px-6 ${split ? 'max-w-3xl' : 'max-w-4xl'}`}>
-          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <p className="kicker">{edition.editionNumber ? `ฉบับที่ ${edition.editionNumber}` : 'ฉบับประจำวัน'}</p>
-              <h1 className="font-serif text-xl font-bold sm:text-2xl">{edition.title}</h1>
-              <p className="text-sm text-ink-soft">{formatEditionDate(edition.editionDate)}</p>
-            </div>
-            {pageCount > 1 && (
-              <nav aria-label="เลือกหน้า" className="flex items-center gap-1">
-                <button type="button" className="btn-secondary px-3 py-1.5" onClick={() => goToPage(pageIndex - 1)} disabled={pageIndex === 0} aria-label="หน้าก่อนหน้า">
-                  ‹
-                </button>
-                <label className="sr-only" htmlFor="page-select">
-                  หน้า
-                </label>
-                <select
-                  id="page-select"
-                  className="input w-auto py-1.5"
-                  value={pageIndex}
-                  onChange={(e) => goToPage(Number(e.target.value))}
+    <div className="h-dvh bg-paper-dark">
+      <section aria-labelledby="edition-title" className="relative flex h-full flex-col">
+        <h1 id="edition-title" className="sr-only">
+          {edition.title} {formatEditionDate(edition.editionDate)}
+        </h1>
+
+        <div className="flex items-center justify-between gap-3 px-3 pt-3 sm:px-5 sm:pt-4">
+          <Link to="/newspaper" aria-label="กลับไปหน้าสรุปข่าวรายวัน" className={roundBtn}>
+            <ChevronLeft className="size-6" />
+          </Link>
+          <label htmlFor="edition-picker" className="sr-only">
+            เลือกฉบับ
+          </label>
+          <div className="relative">
+            <select
+              id="edition-picker"
+              value={edition.id}
+              onChange={(e) => navigate(e.target.value === 'archive' ? '/archive' : `/editions/${e.target.value}`)}
+              className="cursor-pointer appearance-none rounded-full bg-accent py-2 pr-10 pl-5 font-display text-base font-medium tracking-wide text-white shadow-md hover:bg-accent-dark"
+            >
+              {editionOptions.map((o) => (
+                <option key={o.id} value={o.id} className="bg-white text-ink">
+                  {formatShortEditionDate(o.editionDate)}
+                </option>
+              ))}
+              <option value="archive" className="bg-white text-ink">
+                ดูฉบับย้อนหลังทั้งหมด…
+              </option>
+            </select>
+            <ChevronDown className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-white" />
+          </div>
+        </div>
+
+        {/* With an article open on desktop, the page and the article card take equal halves and
+            meet in the middle, so the card sits right beside the page. */}
+        <div className="flex min-h-0 flex-1 lg:gap-5">
+          <div className="relative min-w-0 flex-1">
+            {/* Size container: the page fits inside it at zoom 1 and scrolls when zoomed in. */}
+            <div
+              ref={paneRef}
+              className={`flex h-full overflow-auto px-3 py-3 @container-type:size sm:px-16 ${articleSlug ? 'lg:pr-0' : ''}`}
+            >
+              {page ? (
+                <div
+                  className={`m-auto shrink-0 ${articleSlug ? 'lg:mr-0' : ''}`}
+                  style={{
+                    width: `calc(min(100cqw, 100cqh * ${ratio}) * ${zoom})`,
+                  }}
                 >
+                  <NewspaperPageView page={page} articles={articles} activeArticleId={activeArticle?.id} onOpenArticle={openArticle}>
+                    {showHint && pageIndex === 0 && page.hotspots.length > 0 && <TapHint onDismiss={dismissHint} />}
+                  </NewspaperPageView>
+                </div>
+              ) : (
+                <p className="m-auto text-ink-soft">ฉบับนี้ยังไม่มีหน้า</p>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => goToPage(pageIndex - 1)}
+              disabled={pageIndex === 0}
+              aria-label="หน้าก่อนหน้า"
+              className={`${sideArrow} left-3 ${articleSlug ? 'lg:hidden' : ''}`}
+            >
+              <ChevronLeft className="size-7" />
+            </button>
+            <button
+              type="button"
+              onClick={() => goToPage(pageIndex + 1)}
+              disabled={pageIndex >= pageCount - 1}
+              aria-label="หน้าถัดไป"
+              className={`${sideArrow} right-3 ${articleSlug ? 'lg:hidden' : ''}`}
+            >
+              <ChevronRight className="size-7" />
+            </button>
+
+            {showGrid && (
+              <div className="absolute inset-0 z-20 overflow-y-auto bg-paper-dark/95 p-4 motion-safe:animate-fade-in sm:p-8">
+                <ol aria-label="ภาพย่อทุกหน้า" className="mx-auto grid max-w-5xl grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-6">
                   {edition.pages.map((p, i) => (
-                    <option key={p.id} value={i}>
-                      หน้า {p.pageNumber} / {pageCount}
-                      {p.title ? ` · ${p.title}` : ''}
-                    </option>
+                    <li key={p.id}>
+                      <button
+                        type="button"
+                        onClick={() => goToPage(i)}
+                        aria-current={i === pageIndex ? 'page' : undefined}
+                        className={`block w-full overflow-hidden bg-white shadow ring-2 ${i === pageIndex ? 'ring-accent' : 'ring-transparent hover:ring-rule'}`}
+                      >
+                        <img src={p.imageUrl} alt="" loading="lazy" className="block w-full" />
+                      </button>
+                      <p className="mt-1 text-center text-sm text-ink-soft">หน้า {p.pageNumber}</p>
+                    </li>
                   ))}
-                </select>
-                <button type="button" className="btn-secondary px-3 py-1.5" onClick={() => goToPage(pageIndex + 1)} disabled={pageIndex >= pageCount - 1} aria-label="หน้าถัดไป">
-                  ›
-                </button>
-              </nav>
+                </ol>
+              </div>
             )}
           </div>
-
-          {page ? (
-            <NewspaperPageView page={page} articles={articles} activeArticleId={activeArticle?.id} onOpenArticle={openArticle}>
-              {showHint && pageIndex === 0 && page.hotspots.length > 0 && <TapHint onDismiss={dismissHint} />}
-            </NewspaperPageView>
-          ) : (
-            <p className="py-16 text-center text-ink-soft">ฉบับนี้ยังไม่มีหน้า</p>
+          {articleSlug && (
+            <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:py-3 lg:pr-6">
+              <ArticlePanel slug={articleSlug} onClose={closeArticle} />
+            </div>
           )}
+        </div>
 
-          {pageCount > 1 && (
-            <ol aria-label="ภาพย่อทุกหน้า" className="mt-4 flex gap-2 overflow-x-auto pb-2">
-              {edition.pages.map((p, i) => (
-                <li key={p.id} className="shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => goToPage(i)}
-                    aria-current={i === pageIndex ? 'page' : undefined}
-                    aria-label={`ไปหน้า ${p.pageNumber}`}
-                    className={`block w-16 overflow-hidden rounded border-2 bg-white ${i === pageIndex ? 'border-accent-line' : 'border-transparent opacity-70 hover:opacity-100'}`}
-                  >
-                    <img src={p.imageUrl} alt="" loading="lazy" className="block w-full" />
-                  </button>
-                </li>
-              ))}
-            </ol>
-          )}
-
-          <p className="mt-6 text-center text-sm">
-            <Link to="/archive" className="inline-flex items-center gap-1 text-accent hover:underline">
-              ดูฉบับย้อนหลังทั้งหมด <ArrowRight />
+        <div className="relative flex flex-wrap items-center justify-center gap-2 px-3 pb-3">
+          <nav aria-label="เครื่องมือหนังสือพิมพ์" className="flex divide-x divide-rule bg-white shadow-md">
+            <Link to="/" aria-label="หน้าแรก" className={toolBtn}>
+              <HomeIcon className="size-5" />
             </Link>
-          </p>
+            <button
+              type="button"
+              onClick={() => setShowGrid((v) => !v)}
+              aria-pressed={showGrid}
+              aria-label="ดูทุกหน้า"
+              className={`${toolBtn} ${showGrid ? 'text-accent' : ''}`}
+            >
+              <GridIcon />
+            </button>
+            <button type="button" onClick={() => goToPage(0)} disabled={pageIndex === 0} aria-label="หน้าแรกของฉบับ" className={toolBtn}>
+              <FirstPageIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => goToPage(pageIndex - 1)}
+              disabled={pageIndex === 0}
+              aria-label="หน้าก่อนหน้า"
+              className={toolBtn}
+            >
+              <PrevPageIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => goToPage(pageIndex + 1)}
+              disabled={pageIndex >= pageCount - 1}
+              aria-label="หน้าถัดไป"
+              className={toolBtn}
+            >
+              <NextPageIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => goToPage(pageCount - 1)}
+              disabled={pageIndex >= pageCount - 1}
+              aria-label="หน้าสุดท้ายของฉบับ"
+              className={toolBtn}
+            >
+              <LastPageIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.min(z + 0.5, MAX_ZOOM))}
+              disabled={!page || zoom >= MAX_ZOOM}
+              aria-label="ขยาย"
+              className={toolBtn}
+            >
+              <ZoomInIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.max(z - 0.5, 1))}
+              disabled={zoom <= 1}
+              aria-label="ย่อ"
+              className={toolBtn}
+            >
+              <ZoomOutIcon />
+            </button>
+          </nav>
+
+          <div className="flex bg-white shadow-md lg:absolute lg:right-5 lg:bottom-3">
+            <form onSubmit={onGo} className="flex items-center gap-1 pl-3">
+              <label htmlFor="page-go" className="sr-only">
+                ไปหน้า
+              </label>
+              <input
+                id="page-go"
+                inputMode="numeric"
+                value={pageInput}
+                onChange={(e) => setPageInput(e.target.value.replace(/\D/g, ''))}
+                placeholder={String(pageIndex + 1)}
+                className="w-8 bg-transparent text-right font-display text-lg text-ink placeholder:text-ink focus:outline-none"
+              />
+              <span className="font-display text-lg text-ink">/{pageCount}</span>
+              <button type="submit" className="px-2 font-display text-lg text-accent hover:text-accent-dark">
+                GO
+              </button>
+            </form>
+            {canFullscreen && (
+              <button type="button" onClick={toggleFullscreen} aria-label="เต็มจอ" className={`${toolBtn} border-l border-rule`}>
+                <FullscreenIcon />
+              </button>
+            )}
+          </div>
         </div>
       </section>
-
-      {articleSlug && <ArticlePanel slug={articleSlug} onClose={closeArticle} />}
     </div>
   )
 }

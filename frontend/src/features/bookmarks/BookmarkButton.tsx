@@ -6,7 +6,6 @@ export function BookmarkButton({ articleId }: { articleId: string }) {
   return (
     <button type="button" onClick={() => toggleBookmark(articleId)} aria-pressed={saved} className="btn-ghost px-2 py-1">
       <BookmarkIcon className="size-4" filled={saved} />
-      {saved ? 'บันทึกแล้ว' : 'บันทึก'}
     </button>
   )
 }

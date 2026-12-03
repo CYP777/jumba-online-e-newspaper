@@ -49,7 +49,7 @@ export function PublicLayout() {
         ข้ามไปยังเนื้อหา
       </a>
       <header className="sticky top-0 z-30 border-b border-rule bg-white">
-        <div className="relative mx-auto grid h-14 max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-4 lg:h-16">
+        <div className="page-container relative grid h-14 grid-cols-[1fr_auto_1fr] items-center">
           <div>
             <button type="button" onClick={() => toggle('menu')} aria-label="เมนูทั้งหมด" aria-expanded={panel === 'menu'} className="-ml-1 flex p-1 text-accent">
               <MenuIcon />
@@ -73,15 +73,15 @@ export function PublicLayout() {
           </div>
         </div>
 
-        <nav aria-label="หมวดหมู่" className="hidden h-12 lg:block">
-          <ul className="mx-auto flex h-full max-w-6xl items-center justify-between gap-6 overflow-x-auto px-4">
+        <nav aria-label="หมวดหมู่" className="hidden h-11 lg:block">
+          <ul className="page-container flex h-full items-center justify-between gap-6 overflow-x-auto">
             {links.map((l) => (
               <li key={l.to} className="shrink-0">
                 <NavLink
                   to={l.to}
                   end={l.to === '/'}
                   className={({ isActive }) =>
-                    `font-display text-[17px] whitespace-nowrap transition-colors hover:text-accent ${isActive ? 'text-accent' : 'text-ink'}`
+                    `font-display text-[15px] whitespace-nowrap transition-colors hover:text-accent ${isActive ? 'text-accent' : 'text-ink'}`
                   }
                 >
                   {l.label}
@@ -147,12 +147,6 @@ export function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-rule bg-paper-dark">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-ink-soft">
-          <Logo />
-          <span>© {new Date().getFullYear()} Jumba Online สงวนลิขสิทธิ์</span>
-        </div>
-      </footer>
     </div>
   )
 }
