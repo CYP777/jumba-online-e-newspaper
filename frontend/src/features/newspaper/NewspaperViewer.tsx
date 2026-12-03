@@ -197,7 +197,7 @@ export function NewspaperViewer({ edition }: { edition: EditionView }) {
             {/* Size container: the page fits inside it at zoom 1 and scrolls when zoomed in. */}
             <div
               ref={paneRef}
-              className={`flex h-full overflow-auto px-3 py-3 @container-type:size sm:px-16 ${articleSlug ? 'lg:pr-0' : ''}`}
+              className={`flex h-full overflow-auto px-3 py-3 [container-type:size] sm:px-16 ${articleSlug ? 'lg:pr-0' : ''}`}
             >
               {page ? (
                 <div
@@ -207,7 +207,7 @@ export function NewspaperViewer({ edition }: { edition: EditionView }) {
                   }}
                 >
                   <NewspaperPageView page={page} articles={articles} activeArticleId={activeArticle?.id} onOpenArticle={openArticle}>
-                    {showHint && pageIndex === 0 && page.hotspots.length > 0 && <TapHint onDismiss={dismissHint} />}
+                    {showHint && !articleSlug && pageIndex === 0 && page.hotspots.length > 0 && <TapHint onDismiss={dismissHint} />}
                   </NewspaperPageView>
                 </div>
               ) : (
