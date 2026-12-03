@@ -19,7 +19,7 @@ export function BookmarksPage() {
   const articles = data ? ids.map((id) => data.data.find((a) => a.id === id)).filter((a): a is Article => !!a) : []
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className="page-container py-10">
       <header className="border-b-2 border-ink pb-3">
         <h1 className="font-serif text-3xl font-bold">ข่าวที่บันทึกไว้</h1>
         <p className="mt-1 text-sm text-ink-soft">บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น</p>

@@ -1,4 +1,5 @@
-import { useParams } from 'react-router'
+import type { ReactNode } from 'react'
+import { Link, useParams } from 'react-router'
 import { EmptyState, ErrorState, LoadingState } from '../components/states'
 import { NewspaperViewer } from '../features/newspaper/NewspaperViewer'
 import { useAsync } from '../hooks/useAsync'
@@ -13,15 +14,29 @@ export function EditionPage() {
     [id],
   )
 
-  if (loading && !data) return <LoadingState label="กำลังโหลด…" />
+  if (loading && !data) return <Bare><LoadingState label="กำลังโหลด…" /></Bare>
   if (error instanceof ApiError && error.status === 404) {
     return (
-      <EmptyState title="ไม่พบฉบับนี้">
-        กรุณากลับมาใหม่ภายหลัง หรือดูฉบับย้อนหลัง
-      </EmptyState>
+      <Bare>
+        <EmptyState title="ไม่พบฉบับนี้">
+          กรุณากลับมาใหม่ภายหลัง หรือดูฉบับย้อนหลัง
+        </EmptyState>
+      </Bare>
     )
   }
-  if (error !== undefined) return <ErrorState error={error} onRetry={reload} />
+  if (error !== undefined) return <Bare><ErrorState error={error} onRetry={reload} /></Bare>
   if (!data) return null
   return <NewspaperViewer key={data.id} edition={data} />
+}
+
+/** The viewer route has no site header, so its loading and error states carry their own way back. */
+function Bare({ children }: { children: ReactNode }) {
+  return (
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-paper-dark p-6">
+      {children}
+      <Link to="/newspaper" className="btn-secondary">
+        กลับไปหน้าสรุปข่าวรายวัน
+      </Link>
+    </main>
+  )
 }

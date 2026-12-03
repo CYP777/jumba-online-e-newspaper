@@ -4,9 +4,9 @@ import { env } from "../config/env";
 import { Category, Settings, User } from "../models";
 
 const DEFAULT_CATEGORIES = [
-  { name: "ข่าวการเมือง", slug: "politics" },
+  { name: "การเมือง", slug: "politics" },
   { name: "เศรษฐกิจ", slug: "economy" },
-  { name: "ข่าวต่างประเทศ", slug: "world" },
+  { name: "ต่างประเทศ", slug: "world" },
   { name: "สังคม", slug: "society" },
   { name: "กีฬา", slug: "sports" },
   { name: "บันเทิง", slug: "entertainment" },

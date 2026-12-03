@@ -141,8 +141,69 @@ export const PlusIcon = ({ className = 'size-4' }: IconProps) => (
     <path d="M12 5v14M5 12h14" />
   </svg>
 )
+export const EyeIcon = ({ className = 'size-5' }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+)
+export const EyeOffIcon = ({ className = 'size-5' }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-2.6 3.6M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" />
+  </svg>
+)
 export const LogoutIcon = ({ className = 'size-4' }: IconProps) => (
   <svg {...base} className={className}>
     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+  </svg>
+)
+export const ChevronLeft = ({ className = 'size-4' }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="m15 6-6 6 6 6" />
+  </svg>
+)
+export const GridIcon = ({ className = 'size-5' }: IconProps) => (
+  <svg {...base} className={className}>
+    <rect x="4" y="4" width="6" height="6" rx="1" />
+    <rect x="14" y="4" width="6" height="6" rx="1" />
+    <rect x="4" y="14" width="6" height="6" rx="1" />
+    <rect x="14" y="14" width="6" height="6" rx="1" />
+  </svg>
+)
+export const FirstPageIcon = ({ className = 'size-5' }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M6 5v14M18 6l-8 6 8 6z" />
+  </svg>
+)
+export const PrevPageIcon = ({ className = 'size-5' }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M16 6l-8 6 8 6z" />
+  </svg>
+)
+export const NextPageIcon = ({ className = 'size-5' }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M8 6l8 6-8 6z" />
+  </svg>
+)
+export const LastPageIcon = ({ className = 'size-5' }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M18 5v14M6 6l8 6-8 6z" />
+  </svg>
+)
+export const ZoomInIcon = ({ className = 'size-5' }: IconProps) => (
+  <svg {...base} className={className}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5M11 8v6M8 11h6" />
+  </svg>
+)
+export const ZoomOutIcon = ({ className = 'size-5' }: IconProps) => (
+  <svg {...base} className={className}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5M8 11h6" />
+  </svg>
+)
+export const FullscreenIcon = ({ className = 'size-5' }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
   </svg>
 )

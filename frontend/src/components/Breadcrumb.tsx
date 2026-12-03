@@ -5,7 +5,7 @@ type Crumb = { label: string; to?: string }
 
 export function Breadcrumb({ items }: { items: Crumb[] }) {
   return (
-    <nav aria-label="breadcrumb" className="mx-auto max-w-6xl px-4 pt-4">
+    <nav aria-label="breadcrumb" className="page-container pt-4">
       <ol className="flex items-center justify-center gap-2 rounded bg-paper-dark px-3 py-1.5 font-display text-sm text-ink-soft">
         <li>
           <Link to="/" aria-label="หน้าแรก" className="flex text-ink hover:text-accent">

@@ -10,12 +10,13 @@ import { NewspaperPage } from './pages/NewspaperPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 const router = createBrowserRouter([
+  // The edition viewer is a full-screen reader with its own controls, so it skips the site header.
+  { path: 'editions/:id', element: <EditionPage /> },
   {
     element: <PublicLayout />,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'newspaper', element: <NewspaperPage /> },
-      { path: 'editions/:id', element: <EditionPage /> },
       { path: 'archive', element: <ArchivePage /> },
       { path: 'articles/:slug', element: <ArticlePage /> },
       { path: 'category/:slug', element: <ArticleListPage mode="category" /> },

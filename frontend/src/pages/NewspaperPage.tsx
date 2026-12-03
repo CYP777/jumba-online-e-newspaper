@@ -24,7 +24,7 @@ export function NewspaperPage() {
       />
       <Breadcrumb items={[{ label: 'สรุปข่าวรายวัน' }]} />
 
-      <section className="mx-auto max-w-6xl px-4 pt-12 pb-10 text-center">
+      <section className="page-container pt-12 pb-10 text-center lg:pt-8 lg:pb-8">
         <p className="font-display text-3xl font-semibold tracking-wider text-accent sm:text-4xl">JUMBA ONLINE</p>
         <h1 className="mt-1 font-slab text-5xl leading-none font-black tracking-tight text-ink sm:text-7xl">
           Daily E<span className="mx-1 inline-block size-[0.22em] translate-y-[-0.1em] bg-accent align-middle" aria-hidden />
@@ -35,7 +35,7 @@ export function NewspaperPage() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16">
+      <section className="page-container pb-16">
         <div className="rounded-4xl bg-white p-4 shadow-[0_10px_40px_rgba(0,0,0,0.08)] ring-1 ring-black/5 sm:p-6">
           {loading && !data && <LoadingState label="กำลังโหลด…" />}
           {error !== undefined && <ErrorState error={error} onRetry={reload} />}
@@ -112,7 +112,7 @@ function LatestPanel({ editions }: { editions: EditionSummary[] }) {
   return (
     <section aria-labelledby="latest-heading" className="rounded-3xl bg-ink p-5 sm:p-7">
       <h2 id="latest-heading" className="text-center font-display text-2xl font-semibold text-white sm:text-3xl">
-        สรุปข่าวรายวันฉบับล่าสุด
+        สรุปข่าวรายวันฉบับย้อนหลัง
       </h2>
       {editions.length === 0 ? (
         <p className="mt-10 text-center text-white/70">ยังไม่มีฉบับก่อนหน้า</p>

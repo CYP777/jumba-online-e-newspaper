@@ -29,13 +29,21 @@
   }
 }
 
+/* Shared page width and side gutters. */
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1rem;
+}
+
 /* Sticky header height: one row on mobile, logo row + category row on desktop. */
 :root {
   --header-h: 3.5rem;
 }
 @media (min-width: 64rem) {
   :root {
-    --header-h: 7rem;
+    --header-h: 6.25rem;
   }
 }
 

@@ -17,9 +17,9 @@ export function HeroCarousel({ articles }: { articles: Article[] }) {
     <section aria-roledescription="carousel" aria-label="ข่าวเด่นวันนี้" className="relative overflow-hidden rounded-md bg-ink">
       <Link to={`/articles/${article.slug}`} className="group block" aria-live="polite">
         {article.featuredImage ? (
-          <img src={article.featuredImage} alt="" className="aspect-[16/9] w-full object-cover" />
+          <img src={article.featuredImage} alt="" className="aspect-video w-full object-cover lg:aspect-2/1" />
         ) : (
-          <div className="aspect-[16/9] w-full bg-ink-soft" aria-hidden />
+          <div className="aspect-video w-full bg-ink-soft lg:aspect-2/1" aria-hidden />
         )}
         <div className="px-4 pt-4 pb-9 sm:px-6">
           <h2 className="line-clamp-2 font-display text-xl leading-snug font-semibold text-white group-hover:underline sm:text-3xl">{article.title}</h2>
