@@ -21,9 +21,9 @@ export function ArticlePage() {
   useTrackView(data?.id)
 
   useEffect(() => {
-    if (data) document.title = `${data.title} | Jumba Online`
+    if (data) document.title = `${data.title} | Jumbaa Online`
     return () => {
-      document.title = 'Jumba Online'
+      document.title = 'Jumbaa Online'
     }
   }, [data])
 

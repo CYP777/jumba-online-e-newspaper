@@ -9,7 +9,7 @@ settingsRouter.get("/", async (_req, res) => {
   res.json({
     success: true,
     data: {
-      siteName: s?.siteName ?? "Jumba Online",
+      siteName: s?.siteName ?? "Jumbaa Online",
       tagline: s?.tagline ?? "",
       contactEmail: s?.contactEmail ?? "",
       articlesPerPage: s?.articlesPerPage ?? 12,

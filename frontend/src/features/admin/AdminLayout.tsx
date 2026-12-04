@@ -47,7 +47,7 @@ export function AdminLayout() {
         }`}
       >
         <div className="flex h-15 items-center px-5">
-          <Link to="/" aria-label="Jumba Online ระบบจัดการ หน้าภาพรวม">
+          <Link to="/" aria-label="Jumbaa Online ระบบจัดการ หน้าภาพรวม">
             <Logo className="h-7" />
           </Link>
         </div>
