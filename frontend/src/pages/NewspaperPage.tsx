@@ -25,13 +25,13 @@ export function NewspaperPage() {
       <Breadcrumb items={[{ label: 'สรุปข่าวรายวัน' }]} />
 
       <section className="page-container pt-12 pb-10 text-center lg:pt-8 lg:pb-8">
-        <p className="font-display text-3xl font-semibold tracking-wider text-accent sm:text-4xl">JUMBA ONLINE</p>
+        <p className="font-display text-3xl font-semibold tracking-wider text-accent sm:text-4xl">JUMBAA ONLINE</p>
         <h1 className="mt-1 font-slab text-5xl leading-none font-black tracking-tight text-ink sm:text-7xl">
           Daily E<span className="mx-1 inline-block size-[0.22em] translate-y-[-0.1em] bg-accent align-middle" aria-hidden />
           <span className="sr-only">-</span>Newspaper 
         </h1>
         <p className="mt-5 font-display text-lg font-medium text-accent-dark sm:text-xl">
-          สรุปข่าวรายวัน Jumba Online สไตล์หนังสือพิมพ์หน้า 1 อ่านฟรี
+          สรุปข่าวรายวัน Jumbaa Online สไตล์หนังสือพิมพ์หน้า 1 อ่านฟรี
         </p>
       </section>
 

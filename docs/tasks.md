@@ -6,7 +6,7 @@
 - Backend ใช้ **Express 5 + TypeScript + Mongoose** ที่มีอยู่แล้วใน repo (แผนเขียนทั้ง Rust/Axum และ NestJS ซึ่งขัดกันเอง) จัดโค้ดเป็นโมดูลตามโดเมน `auth/`, `articles/`, `editions/` ฯลฯ ตามโครงสร้างในแผน
 - ไฟล์รูปภาพเก็บบนดิสก์ (Docker volume) ส่วน MongoDB เก็บเฉพาะ metadata
 - Refresh token เก็บใน httpOnly cookie, บันทึกแบบ hash ใน DB และหมุนเวียน (rotate) ทุกครั้งที่ refresh
-- ชื่อระบบ **Jumba Online**
+- ชื่อระบบ **Jumbaa Online**
 - **แยกโดเมน**: หน้าอ่านข่าว (`index.html` → `dist/public`, dev :5173) กับระบบจัดการ (`admin.html` → `dist/admin`, dev :5174 ด้วย `npm run dev:admin`) ใช้ backend ชุดเดียวกัน แต่ละโดเมนส่ง `/api` ผ่าน proxy ของตัวเอง
 - **ผู้อ่านไม่มีบัญชี**: login มีเฉพาะทีมกองบรรณาธิการที่ `/login` บนโดเมน admin (ไม่มีสมัครสมาชิก, ไม่มี role READER) บัญชีสร้างโดยผู้ดูแลระบบ
 - หน้าตาฝั่งผู้อ่าน: โทนขาว–เขียว, หน้าแรก `/` เป็น landing E-Newspaper (การ์ดฉบับวันนี้ + แผงฉบับล่าสุด) และ viewer แบบ interactive อยู่ที่ `/editions/:id`

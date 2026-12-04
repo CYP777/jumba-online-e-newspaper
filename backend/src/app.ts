@@ -46,7 +46,7 @@ app.get("/api/health", (_req, res) => {
   const dbUp = mongoose.connection.readyState === 1;
   res.status(dbUp ? 200 : 503).json({
     success: dbUp,
-    message: "Jumba Online API",
+    message: "Jumbaa Online API",
     database: dbUp ? "up" : "down",
     timestamp: new Date().toISOString(),
   });

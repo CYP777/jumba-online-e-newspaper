@@ -55,7 +55,7 @@ export function PublicLayout() {
               <MenuIcon />
             </button>
           </div>
-          <Link to="/" aria-label="Jumba Online หน้าแรก">
+          <Link to="/" aria-label="Jumbaa Online หน้าแรก">
             <Logo />
           </Link>
           <div className="flex items-center justify-end gap-1 sm:gap-2">
