@@ -23,7 +23,8 @@ export function ArticleReader({
   return (
     <article>
       {article.featuredImage && (
-        <img src={article.featuredImage} alt="" className="w-full rounded-none object-cover" loading="lazy" />
+        // Always a 16:9 landscape frame; portrait or square uploads are cropped to fill it.
+        <img src={article.featuredImage} alt="" className="aspect-video w-full rounded-none object-cover" loading="lazy" />
       )}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule py-3 text-sm text-ink-soft">
         <span className="inline-flex items-center gap-1.5">

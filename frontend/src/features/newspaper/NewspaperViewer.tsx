@@ -1,4 +1,4 @@
-import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import {
   ChevronDown,
@@ -190,18 +190,22 @@ export function NewspaperViewer({ edition }: { edition: EditionView }) {
           </div>
         </div>
 
-        {/* With an article open on desktop, the page and the article card take equal halves and
-            meet in the middle, so the card sits right beside the page. */}
-        <div className="flex min-h-0 flex-1 lg:gap-5">
-          <div className="relative min-w-0 flex-1">
+        {/* With an article open on desktop, the page column shrinks to the page's own width and
+            the card to its own, so the pair sits side by side, centred as one group. */}
+        <div className={`flex min-h-0 flex-1 lg:gap-5 ${articleSlug ? 'lg:justify-center lg:px-6 [container-type:size]' : ''}`}>
+          <div
+            className={`relative min-w-0 flex-1 ${articleSlug ? 'lg:flex-initial lg:w-(--page-w)' : ''}`}
+            // Page width at zoom 1: the row's height (less the pane's vertical padding) × aspect ratio.
+            style={{ '--page-w': `calc((100cqh - 1.5rem) * ${ratio})` } as CSSProperties}
+          >
             {/* Size container: the page fits inside it at zoom 1 and scrolls when zoomed in. */}
             <div
               ref={paneRef}
-              className={`flex h-full overflow-auto px-3 py-3 [container-type:size] sm:px-16 ${articleSlug ? 'lg:pr-0' : ''}`}
+              className={`flex h-full overflow-auto px-3 py-3 [container-type:size] sm:px-16 ${articleSlug ? 'lg:px-0' : ''}`}
             >
               {page ? (
                 <div
-                  className={`m-auto shrink-0 ${articleSlug ? 'lg:mr-0' : ''}`}
+                  className="m-auto shrink-0"
                   style={{
                     width: `calc(min(100cqw, 100cqh * ${ratio}) * ${zoom})`,
                   }}
@@ -254,7 +258,7 @@ export function NewspaperViewer({ edition }: { edition: EditionView }) {
             )}
           </div>
           {articleSlug && (
-            <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:py-3 lg:pr-6">
+            <div className="contents lg:flex lg:w-sm lg:flex-none lg:py-3">
               <ArticlePanel slug={articleSlug} onClose={closeArticle} />
             </div>
           )}
