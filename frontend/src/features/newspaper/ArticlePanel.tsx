@@ -92,8 +92,8 @@ export function ArticlePanel({ slug, onClose }: { slug: string; onClose: () => v
         >
           <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-rule" aria-hidden />
         </div>
-        <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain max-w-sm">
-          <div className="mx-auto max-w-sm px-5 py-6 sm:px-8">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain">
+          <div className="px-5 py-6 sm:px-8">
             {loading && <LoadingState />}
             {error !== undefined && <ErrorState error={error} onRetry={reload} />}
             {/* Share the viewer URL (edition + ?page= + ?article=) so the link reopens this story in the daily summary. */}
