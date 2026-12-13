@@ -14,7 +14,9 @@
     "db:indexes:prod": "node dist/scripts/sync-indexes.js",
     "worker": "node dist/worker.js",
     "dev:worker": "tsx watch src/worker.ts",
-    "seed:demo": "tsx src/scripts/seed-demo.ts"
+    "seed:demo": "tsx src/scripts/seed-demo.ts",
+    "seed:news": "tsx src/scripts/seed-news.ts",
+    "seed:news:prod": "node dist/scripts/seed-news.js"
   },
   "keywords": [],
   "author": "",
