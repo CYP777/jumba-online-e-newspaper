@@ -1,0 +1,43 @@
+# Behind-proxy mode: a reverse proxy on the host (e.g. the VM's own Nginx) owns ports 80/443,
+# terminates TLS for PUBLIC_DOMAIN and ADMIN_DOMAIN, and forwards plain HTTP here.
+# This port must only be published on 127.0.0.1 (see docker-compose.behind-proxy.yml).
+# Rendered at container start: PUBLIC_DOMAIN and ADMIN_DOMAIN come from the environment.
+
+include /etc/nginx/snippets/http-common.conf;
+
+# Requests reach us from the host proxy through Docker's private network: take the client
+# address from its X-Forwarded-For so rate limits and the API see the real visitor.
+set_real_ip_from 127.0.0.1;
+set_real_ip_from 10.0.0.0/8;
+set_real_ip_from 172.16.0.0/12;
+set_real_ip_from 192.168.0.0/16;
+real_ip_header X-Forwarded-For;
+real_ip_recursive on;
+
+# The host proxy serves these sites over HTTPS only, so the API is told https
+# (needed for secure cookies), whatever scheme this inner hop uses.
+map $http_x_forwarded_proto $forwarded_proto {
+    default https;
+}
+
+# Unknown hostnames are refused.
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    return 444;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${PUBLIC_DOMAIN};
+    include /etc/nginx/snippets/public-site.conf;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${ADMIN_DOMAIN};
+    include /etc/nginx/snippets/admin-site.conf;
+}

@@ -14,8 +14,11 @@ RUN npm run build
 FROM nginx:1.27-alpine
 COPY --from=build /app/dist/public /usr/share/nginx/public
 COPY --from=build /app/dist/admin /usr/share/nginx/admin
-# The official image renders /etc/nginx/templates/*.template with environment variables at start.
+# The official image renders the *.template files in NGINX_ENVSUBST_TEMPLATE_DIR with environment
+# variables at start. standalone: this Nginx terminates TLS on 80/443. behind-proxy: plain HTTP
+# behind a reverse proxy on the host (docker-compose.behind-proxy.yml).
 COPY nginx/templates/ /etc/nginx/templates/
+ENV NGINX_ENVSUBST_TEMPLATE_DIR=/etc/nginx/templates/standalone
 COPY nginx/snippets/ /etc/nginx/snippets/
 COPY --chmod=755 nginx/entrypoint/ /docker-entrypoint.d/
 RUN rm -f /etc/nginx/conf.d/default.conf

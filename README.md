@@ -127,6 +127,25 @@ git pull
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
 ```
 
+### Deploy บน VM ที่มีเว็บอื่นอยู่แล้ว (โหมด behind-proxy)
+
+ถ้า Nginx บนเครื่อง (host) ถือพอร์ต 80/443 อยู่แล้ว ให้ Nginx ตัวนั้นทำ HTTPS ให้ทั้งสองโดเมน แล้วส่งต่อมาที่ stack นี้ซึ่งเปิดแค่ `127.0.0.1:PROXY_PORT` (ค่าเริ่มต้น 8080) โหมดนี้ไม่ใช้ `init-letsencrypt.sh` และไม่รัน `certbot` ของ stack และจำกัด cache ของ MongoDB ไว้ที่ `MONGO_CACHE_GB` เพื่อแบ่ง RAM กับเว็บอื่น
+
+```bash
+# 1. ตั้งค่า .env.production ตามปกติ (ไม่ต้องใช้ LETSENCRYPT_EMAIL, HTTP_PORT, HTTPS_PORT) และเลือก PROXY_PORT ที่ยังว่าง
+
+# 2. เริ่ม stack
+docker compose -f docker-compose.prod.yml -f docker-compose.behind-proxy.yml --env-file .env.production up -d --build
+
+# 3. ตั้ง Nginx บน host (แก้โดเมนในไฟล์ก่อน) แล้วขอใบรับรองด้วย certbot ของ host
+sudo cp deploy/host-nginx/jumba-online.conf.example /etc/nginx/sites-available/jumba-online.conf
+sudo ln -s /etc/nginx/sites-available/jumba-online.conf /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d www.example.com -d admin.example.com
+```
+
+คำสั่ง `docker compose` อื่น ๆ ในเอกสารนี้ (seed, อัปเดต, สำรองข้อมูล) ให้ใส่ `-f docker-compose.behind-proxy.yml` เพิ่มด้วยเสมอ
+
 ### จำกัดการเข้าถึงโดเมน admin (ไม่บังคับ)
 
 แก้ `frontend/nginx/snippets/admin-access.conf` ให้เป็นรายการ `allow <IP>;` ตามด้วย `deny all;` แล้ว build ใหม่ เพื่อให้เข้าระบบจัดการได้เฉพาะจากออฟฟิศหรือ VPN
