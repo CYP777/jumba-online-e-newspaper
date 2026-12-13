@@ -1,0 +1,20 @@
+# Override for a VM shared with other sites, whose own reverse proxy (e.g. the host's Nginx)
+# already owns ports 80/443. That proxy terminates TLS for PUBLIC_DOMAIN and ADMIN_DOMAIN and
+# forwards to 127.0.0.1:${PROXY_PORT:-8080}; see deploy/host-nginx/jumba-online.conf.example.
+# Usage:
+#   docker compose -f docker-compose.prod.yml -f docker-compose.behind-proxy.yml \
+#     --env-file .env.production up -d --build
+# Skip deploy/scripts/init-letsencrypt.sh in this mode: certificates belong to the host proxy.
+services:
+  nginx:
+    environment:
+      NGINX_ENVSUBST_TEMPLATE_DIR: /etc/nginx/templates/behind-proxy
+    ports: !override
+      - "127.0.0.1:${PROXY_PORT:-8080}:80"
+
+  certbot:
+    profiles: ["standalone-tls"] # not started: the host proxy handles certificates
+
+  mongo:
+    # Share the VM's memory: cap WiredTiger's cache (default is half of the host's RAM minus 1 GB).
+    command: ["mongod", "--wiredTigerCacheSizeGB", "${MONGO_CACHE_GB:-0.5}"]
