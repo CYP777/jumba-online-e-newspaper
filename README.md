@@ -144,6 +144,18 @@ sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d www.example.com -d admin.example.com
 ```
 
+### Build บนเครื่องตัวเองแล้วส่ง image ขึ้นเซิร์ฟเวอร์ (ไม่ต้อง build บน VM)
+
+```bash
+# บนเครื่องตัวเอง: build จากโค้ดที่ commit แล้ว ตามสถาปัตยกรรมของเซิร์ฟเวอร์ แล้วส่งผ่าน ssh
+./deploy/scripts/push-images.sh <user>@<server> <public-domain>
+
+# บนเซิร์ฟเวอร์: เริ่มระบบโดยไม่ใส่ --build
+docker compose -f docker-compose.prod.yml -f docker-compose.behind-proxy.yml --env-file .env.production up -d
+```
+
+สคริปต์ไม่ส่ง `.env.production` หรือไฟล์ที่ไม่ได้อยู่ใน git ขึ้นไป บนเซิร์ฟเวอร์ยังต้องมีไฟล์ compose, `deploy/` และ `.env.production` เอง image แต่ละรอบติด tag เป็น commit ไว้ (เช่น `jumba-online/web:0b053ce`) ถ้าต้องย้อนเวอร์ชันใช้ `docker tag jumba-online/web:<commit> jumba-online/web` แล้ว `up -d`
+
 คำสั่ง `docker compose` อื่น ๆ ในเอกสารนี้ (seed, อัปเดต, สำรองข้อมูล) ให้ใส่ `-f docker-compose.behind-proxy.yml` เพิ่มด้วยเสมอ
 
 ### จำกัดการเข้าถึงโดเมน admin (ไม่บังคับ)
