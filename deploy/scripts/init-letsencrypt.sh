@@ -28,7 +28,8 @@ fi
 : "${LETSENCRYPT_EMAIL:?set LETSENCRYPT_EMAIL in $ENV_FILE}"
 
 echo "→ Starting Nginx"
-$COMPOSE up -d --build nginx
+# No --build: use images already loaded by push-images.sh; Compose still builds when none exist.
+$COMPOSE up -d nginx
 
 echo "→ Requesting Let's Encrypt certificate"
 $COMPOSE run --rm --no-deps --entrypoint sh certbot -c "rm -rf $LIVE /etc/letsencrypt/archive/jumba-online /etc/letsencrypt/renewal/jumba-online.conf"
