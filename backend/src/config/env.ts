@@ -5,6 +5,8 @@ const duration = z
   .string()
   .regex(/^\d+[smhd]$/, "must look like 15m, 7d, 3600s");
 
+const emptyAsUnset = (value: unknown) => (value === "" ? undefined : value);
+
 const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(3000),
@@ -25,8 +27,9 @@ const schema = z.object({
     .default("false")
     .transform((v) => v === "true"),
 
-  SEED_ADMIN_EMAIL: z.string().email().optional(),
-  SEED_ADMIN_PASSWORD: z.string().min(10).optional(), // same policy as staff passwords
+  // Compose passes these as "" once cleared after seeding: treat empty as not set.
+  SEED_ADMIN_EMAIL: z.preprocess(emptyAsUnset, z.string().email().optional()),
+  SEED_ADMIN_PASSWORD: z.preprocess(emptyAsUnset, z.string().min(10).optional()), // same policy as staff passwords
   SEED_ADMIN_NAME: z.string().default("Super Admin"),
 });
 
